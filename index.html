@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="brand/logo-192.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:image" content="https://cosql.intellisoft-tech.com/brand/logo-512.png">
 <meta name="intellicosql-api-base" content="https://script.google.com/macros/s/AKfycbxvbToMNs31kvyS3C-BQeKWUNxv4UztxOOghKHPdDPg0ihnqKVXKO-zvJc1BKwGtA4/exec">
 <meta name="description" content="IntelliCoSQL™ by Intellisoft Technologies — governed conversational analytics: plain-English questions, trusted SQL, policy enforcement and explainable answers.">
 <title>IntelliCoSQL™ — Governed Conversational Analytics for Enterprise Data</title>
@@ -578,7 +582,7 @@ section[id]{scroll-margin-top:24px}
 .shot{border-radius:6px;padding:8px;max-width:1040px;margin-left:auto;margin-right:auto}
 .shot::before{border-radius:6px}
 .shot img{width:100%;height:auto;border-radius:3px;background:#0d1520;image-rendering:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-.shot.shot-hero{max-width:1000px}
+.shot.shot-hero{max-width:860px}
 .shot.tall{max-width:920px}
 .shot.wide{max-width:1180px}
 .shot figcaption{padding:12px 6px 4px;line-height:1.5}
@@ -587,25 +591,35 @@ section[id]{scroll-margin-top:24px}
   .shot.wide img{aspect-ratio:4/3;object-fit:cover;object-position:50% 55%}
   .shot figcaption{font-size:12.5px;padding:10px 4px 2px}
 }
+
+/* ===== Brand mark ===== */
+.logo .logo-mark{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,200,255,.3))}
+.logo{gap:10px}
+.product-title-strip h1.pt-title{align-items:center;gap:16px}
+.pt-mark{width:clamp(40px,3.8vw,56px);height:auto;flex:none;filter:drop-shadow(0 0 14px rgba(0,200,255,.28))}
+.pt-tm{align-self:flex-start}
+.foot-grid h5.foot-brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:13px;letter-spacing:.04em;text-transform:none}
+.foot-brand img{filter:drop-shadow(0 0 6px rgba(0,200,255,.25))}
+@media(max-width:640px){.pt-mark{width:38px}.product-title-strip h1.pt-title{gap:12px}}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
 <meta property="og:url" content="https://cosql.intellisoft-tech.com/">
 </head>
 <body>
-<header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><span class="dot"></span><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
+<header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><img class="logo-mark" src="brand/logo-96.png" alt="IntelliCoSQL logo" width="30" height="30"><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
 
 
 <section class="product-title-strip">
   <div class="wrap">
     <div class="brandline">INTELLISOFT TECHNOLOGIES <span class="bl-tag">Enterprise Data Intelligence</span></div>
-    <h1 class="pt-title"><span class="pt-word">Intelli<span class="pt-co">Co</span>SQL</span><sup class="pt-tm">™</sup></h1>
+    <h1 class="pt-title"><img class="pt-mark" src="brand/logo-192.png" alt="IntelliCoSQL logo" width="56" height="56"><span class="pt-word">Intelli<span class="pt-co">Co</span>SQL</span><sup class="pt-tm">™</sup></h1>
     <p class="pt-lede"><span class="pt-strong">Governed conversational analytics</span> for enterprise data — ask questions in <em>natural language</em>, generate <em>trusted SQL</em>, and turn authorized information into <em>explainable insight</em>.</p>
     <div class="pt-meta"><span><b>Ask</b> in plain English</span><span><b>Validate</b> against your policies</span><span><b>Explain</b> every answer</span></div>
   </div>
 </section>
 
-<section class="showcase"><div class="wrap"><figure class="shot reveal shot-hero"><img src="img/workspace.webp" width="1143" height="830" alt="IntelliCoSQL conversational analytics: a question about Q3 enterprise revenue by region answered with a governed, validated query, a chart, policy checks and an audit trail" fetchpriority="high" decoding="async"><figcaption><span>Conversational workspace</span>Question → governed SQL → answer, with policy checks and an audit entry on every turn</figcaption></figure></div></section>
+<section class="showcase"><div class="wrap"><figure class="shot reveal shot-hero"><img src="img/workspace.webp" width="925" height="870" alt="IntelliCoSQL revenue analytics: the question “Show revenue by region for Q3” answered with a governed chart, the policy applied and row-level security enforced" fetchpriority="high" decoding="async"><figcaption><span>Conversational workspace</span>Question → governed SQL → answer, with policy checks and an audit entry on every turn</figcaption></figure></div></section>
 
 <section class="hero corner-marks">
   <div class="wrap">
@@ -724,7 +738,7 @@ section[id]{scroll-margin-top:24px}
       </div>
     </div>
 
-<figure class="shot reveal"><img src="img/conversation.webp" width="2096" height="1184" alt="A business user asks IntelliCoSQL for revenue by channel this quarter and reads the answer, channel breakdown and monthly revenue chart" loading="lazy" decoding="async"><figcaption><span>From question to insight</span>Business users ask in plain English and get the answer, the chart and the key figures — no SQL required</figcaption></figure>
+<figure class="shot reveal"><img src="img/conversation.webp" width="2048" height="1152" alt="A business user asks IntelliCoSQL what drove revenue growth last quarter and reads the answer, the drivers and the revenue trend" loading="lazy" decoding="async"><figcaption><span>From question to insight</span>Business users ask in plain English and get the answer, the chart and the key figures — no SQL required</figcaption></figure>
     <div class="callout reveal">
       <div class="mark">⧉</div>
       <div>
@@ -795,7 +809,7 @@ section[id]{scroll-margin-top:24px}
       <span class="db-pill">Databricks</span>
       <span class="db-pill">JDBC / ODBC</span>
     </div>
-    <figure class="shot reveal"><img src="img/multicloud.webp" width="2096" height="1184" alt="IntelliCoSQL multi-cloud data intelligence: one central hub connected to AWS, Microsoft Azure, Google Cloud, Oracle Cloud and on-premises infrastructure" loading="lazy" decoding="async"><figcaption><span>One layer, every source</span>Queries run where the data lives — no copies into the AI layer</figcaption></figure>
+    <figure class="shot reveal"><img src="img/multicloud.webp" width="2048" height="1152" alt="IntelliCoSQL: one hub connected to databases on AWS, Azure, Google Cloud, PostgreSQL, Oracle and Snowflake" loading="lazy" decoding="async"><figcaption><span>One layer, every source</span>Queries run where the data lives — no copies into the AI layer</figcaption></figure>
   </div>
 </section>
 
@@ -836,7 +850,7 @@ section[id]{scroll-margin-top:24px}
         </div>
       </div>
     </div>
-    <figure class="shot reveal"><img src="img/governance.webp" width="2096" height="1184" alt="IntelliCoSQL security: a shield over protected databases with encryption at rest, compliance monitoring and verified-identity access" loading="lazy" decoding="async"><figcaption><span>Governed by design</span>Read-only validation, role-based access and a tamper-evident audit trail around every data store</figcaption></figure>
+    <figure class="shot reveal"><img src="img/governance.webp" width="2048" height="1152" alt="IntelliCoSQL security built into every query: a shield protecting data blocks with a lock" loading="lazy" decoding="async"><figcaption><span>Governed by design</span>Read-only validation, role-based access and a tamper-evident audit trail around every data store</figcaption></figure>
   </div>
 </section>
 
@@ -971,7 +985,7 @@ section[id]{scroll-margin-top:24px}
       </table>
     </div>
 
-<figure class="shot reveal tall"><img src="img/report.webp" width="1397" height="972" alt="Executive overview with revenue, customer and deal-size KPIs, monthly revenue growth and revenue by segment" loading="lazy" decoding="async"><figcaption><span>Decision-ready output</span>Answers promoted into governed reports with SQL, access decisions and audit evidence</figcaption></figure>
+<figure class="shot reveal"><img src="img/report.webp" width="2048" height="1152" alt="IntelliCoSQL executive analytics report with KPIs, a monthly revenue trend and revenue by product line" loading="lazy" decoding="async"><figcaption><span>Decision-ready output</span>Answers promoted into governed reports with SQL, access decisions and audit evidence</figcaption></figure>
     <div class="report-grid reveal">
       <div class="report-card">
         <div class="eyebrow" style="margin-bottom:12px"><span class="tag">REPORT</span> Decision-Ready Output</div>
@@ -1114,7 +1128,7 @@ section[id]{scroll-margin-top:24px}
   </div>
 </section>
 
-<footer><div class="wrap"><div class="foot-grid"><div><h5>IntelliCoSQL™</h5><p>Governed conversational analytics by Intellisoft Technologies Inc., Fairfax, Virginia.</p></div><div><h5>Product</h5><a href="/app/?start=trial">Free trial</a><a href="/app/?start=demo">Live demo</a><a href="/app/">Sign in</a></div><div><h5>Company</h5><a href="https://www.intellisoft-tech.com" target="_blank" rel="noopener">intellisoft-tech.com</a><a href="https://www.intellisoft-tech.com/contact-us" target="_blank" rel="noopener">Contact us</a></div></div><div class="foot-bottom"><span>© Intellisoft Technologies Inc.</span><span>Demo data is synthetic and fictitious.</span></div></div></footer>
+<footer><div class="wrap"><div class="foot-grid"><div><h5 class="foot-brand"><img src="brand/logo-96.png" alt="" width="26" height="26">IntelliCoSQL™</h5><p>Governed conversational analytics by Intellisoft Technologies Inc., Fairfax, Virginia.</p></div><div><h5>Product</h5><a href="/app/?start=trial">Free trial</a><a href="/app/?start=demo">Live demo</a><a href="/app/">Sign in</a></div><div><h5>Company</h5><a href="https://www.intellisoft-tech.com" target="_blank" rel="noopener">intellisoft-tech.com</a><a href="https://www.intellisoft-tech.com/contact-us" target="_blank" rel="noopener">Contact us</a></div></div><div class="foot-bottom"><span>© Intellisoft Technologies Inc.</span><span>Demo data is synthetic and fictitious.</span></div></div></footer>
 
 <script>
   // Reduced motion check
