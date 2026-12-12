@@ -608,13 +608,29 @@ section[id]{scroll-margin-top:24px}
 .ready .fine{font-size:12px;color:var(--text-faint);margin:18px 0 0;line-height:1.6}
 @media(max-width:860px){.ready-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.navcta{padding:7px 10px;font-size:11px;white-space:nowrap}nav .logo span{display:none}.ready{padding:20px 18px}}
-.hero-banner{padding:0;border-bottom:1px solid var(--line);background:#050b1a}
-.hb{position:relative;max-width:1680px;margin:0 auto;line-height:0}
-.hb img{width:100%;height:auto;display:block}
-.hb .hs{position:absolute;border-radius:14px;transition:box-shadow .2s,background .2s}
-.hb .hs:hover{background:rgba(79,209,197,.08);box-shadow:0 0 0 1px var(--teal-line),0 0 28px rgba(79,209,197,.25)}
-.hb .hs:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.hb .hs.nl{border-radius:4px}
+.hero-carousel{padding:0 0 18px;border-bottom:1px solid var(--line);background:#03060d}
+.hc{max-width:1680px;margin:0 auto;outline:none}
+.hc-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#03060d}
+.hc-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.hc-slide.is-on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.hc-slide img{width:100%;height:100%;display:block;object-fit:cover}
+.hc .hs{position:absolute;border-radius:14px;transition:box-shadow .2s,background .2s}
+.hc .hs:hover{background:rgba(79,209,197,.08);box-shadow:0 0 0 1px var(--teal-line),0 0 28px rgba(79,209,197,.25)}
+.hc .hs:focus-visible,.hc-nav:focus-visible,.hc-thumb:focus-visible,.hc-open:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hc-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,12,24,.62);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .2s,border-color .2s}
+.hc-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hc-nav.prev{left:16px}.hc-nav.next{right:16px}
+.hc:hover .hc-nav,.hc:focus-within .hc-nav{opacity:1}.hc-nav:hover{background:rgba(79,209,197,.18);border-color:var(--teal-line)}
+.hc-count,.hc-open{position:absolute;top:14px;font:500 11.5px var(--mono);letter-spacing:.08em;color:#dfe8f2;background:rgba(6,12,24,.66);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;backdrop-filter:blur(6px)}
+.hc-count{right:16px}.hc-open{right:84px;text-decoration:none;opacity:0;transition:opacity .25s}.hc:hover .hc-open,.hc:focus-within .hc-open{opacity:1}
+.hc-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}.hc-bar i{display:block;height:100%;width:0;background:var(--teal)}
+.hc-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:14px 24px 0}
+.hc-thumb{min-width:0;display:flex;flex-direction:column;gap:7px;padding:0;background:none;border:0;cursor:pointer;text-align:left;color:var(--text-dim)}
+.hc-thumb img{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);opacity:.55;transition:opacity .2s,border-color .2s,transform .2s;display:block}
+.hc-thumb span{font:500 11px var(--mono);letter-spacing:.04em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-thumb:hover img{opacity:.85}.hc-thumb[aria-pressed=true] img{opacity:1;border-color:var(--teal)}.hc-thumb[aria-pressed=true] span{color:var(--text)}
+@media(max-width:760px){.hc-strip{display:flex;overflow-x:auto;padding:12px 14px 0;scroll-snap-type:x mandatory}.hc-thumb{flex:0 0 42%;scroll-snap-align:start}.hc-nav{opacity:1;width:36px;height:36px}.hc-nav.prev{left:8px}.hc-nav.next{right:8px}.hc-open{display:none}.hc-count{right:10px;top:10px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hc-slide,.hc-slide.is-on{transition:none}}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -624,10 +640,17 @@ section[id]{scroll-margin-top:24px}
 <header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><img class="logo-mark" src="brand/logo-96.png" alt="IntelliCoSQL logo" width="30" height="30"><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
 
 
-<section class="hero-banner" aria-label="IntelliCoSQL — ask in words, decide with trust"><div class="hb">
-  <img src="img/hero.webp" srcset="img/hero-1200.webp 1200w, img/hero.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" fetchpriority="high" decoding="async" alt="IntelliCoSQL: Ask in words. Decide with trust. The conversational workspace answers “Show me Q4 revenue by region vs target” with a governed explanation, a revenue-versus-target chart by region, validated SQL, policy checks for catalog, access, masking and audit, and data lineage from source tables to the Q4 revenue view.">
-  <a class="hs" href="/app/?start=trial" style="left:3.2%;top:52.1%;width:10.5%;height:5.1%" aria-label="Start asking — start a free trial"></a>
-  <a class="hs" href="/app/?start=demo" style="left:14.7%;top:52.1%;width:11.9%;height:5.1%" aria-label="Explore the live demo"></a>
+<section class="hero-carousel" aria-label="IntelliCoSQL product tour"><div class="hc" data-hc tabindex="0" aria-roledescription="carousel" aria-label="IntelliCoSQL product tour, 5 slides">
+  <div class="hc-stage">
+    <figure class="hc-slide is-on" data-n="0" role="group" aria-roledescription="slide" aria-label="1 of 5: Ask in words. Decide with trust."><img src="img/hero-1.webp" srcset="img/hero-1-1200.webp 1200w, img/hero-1.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL conversational workspace: a question about Q4 revenue by region versus target, a governed AI answer, policy chips for governance, row-level security, PII masking and audit logging, a revenue-versus-target chart, validated SQL and data lineage." decoding="async" fetchpriority="high"><a class="hs" href="/app/?start=trial" style="left:3.25%;top:56.9%;width:13.3%;height:6.1%" aria-label="Start asking — start a free trial"></a><a class="hs" href="/app/?start=demo" style="left:17.95%;top:56.9%;width:14.65%;height:6.1%" aria-label="Explore the live demo"></a></figure>
+    <figure class="hc-slide" data-n="1" role="group" aria-roledescription="slide" aria-label="2 of 5: Ask in plain English. Get governed SQL." aria-hidden="true"><img src="img/hero-2.webp" srcset="img/hero-2-1200.webp 1200w, img/hero-2.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL turns “Show me Q4 revenue by region” into validated, governed SQL with a revenue-by-region chart, revenue mix, data lineage and policy checks." decoding="async" loading="lazy"><a class="hs" href="/app/?start=trial" style="left:3.25%;top:56.9%;width:13.3%;height:6.1%" aria-label="Start asking — start a free trial"></a><a class="hs" href="/app/?start=demo" style="left:17.95%;top:56.9%;width:14.65%;height:6.1%" aria-label="Explore the live demo"></a></figure>
+    <figure class="hc-slide" data-n="2" role="group" aria-roledescription="slide" aria-label="3 of 5: Governance built in. Not bolted on." aria-hidden="true"><img src="img/hero-3.webp" srcset="img/hero-3-1200.webp 1200w, img/hero-3.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="Governance built in, not bolted on: catalog, access, masking and audit controls are enforced on every question, with controls mapped to SOC 2 and ISO/IEC 27001 and an audit evidence pack." decoding="async" loading="lazy"></figure>
+    <figure class="hc-slide" data-n="3" role="group" aria-roledescription="slide" aria-label="4 of 5: One question. Every warehouse." aria-hidden="true"><img src="img/hero-4.webp" srcset="img/hero-4-1200.webp 1200w, img/hero-4.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="One question across every warehouse: the IntelliCoSQL hub connects Snowflake, BigQuery and Databricks through one governed semantic layer, with data lineage from source tables to the Q4 revenue view." decoding="async" loading="lazy"></figure>
+    <figure class="hc-slide" data-n="4" role="group" aria-roledescription="slide" aria-label="5 of 5: Board-ready in seconds." aria-hidden="true"><img src="img/hero-5.webp" srcset="img/hero-5-1200.webp 1200w, img/hero-5.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="A board-ready executive report for Q4: executive summary by region, revenue versus target chart, generated SQL, total revenue trend, revenue mix and data lineage." decoding="async" loading="lazy"></figure>
+    <button type="button" class="hc-nav prev" data-hc-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hc-nav next" data-hc-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="hc-count" aria-live="polite">1 / 5</span><a class="hc-open" href="img/hero-1.webp" target="_blank" rel="noopener">Open full size ↗</a><span class="hc-bar"><i></i></span>
+  </div>
+  <div class="hc-strip" role="group" aria-label="Choose a slide"><button type="button" class="hc-thumb" data-hc-go="0" aria-pressed="true" aria-label="Show slide 1: Ask in words. Decide with trust."><img src="img/hero-1-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Ask in words. Decide with trust.</span></button><button type="button" class="hc-thumb" data-hc-go="1" aria-pressed="false" aria-label="Show slide 2: Ask in plain English. Get governed SQL."><img src="img/hero-2-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Ask in plain English. Get governed SQL.</span></button><button type="button" class="hc-thumb" data-hc-go="2" aria-pressed="false" aria-label="Show slide 3: Governance built in. Not bolted on."><img src="img/hero-3-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Governance built in. Not bolted on.</span></button><button type="button" class="hc-thumb" data-hc-go="3" aria-pressed="false" aria-label="Show slide 4: One question. Every warehouse."><img src="img/hero-4-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>One question. Every warehouse.</span></button><button type="button" class="hc-thumb" data-hc-go="4" aria-pressed="false" aria-label="Show slide 5: Board-ready in seconds."><img src="img/hero-5-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Board-ready in seconds.</span></button></div>
 </div></section>
 
 <section class="product-title-strip">
@@ -1304,5 +1327,29 @@ section[id]{scroll-margin-top:24px}
   })();
 </script>
 
+<script>
+/* Product-tour carousel: arrows, thumbnails, keyboard, swipe; autoplays until the visitor takes over. */
+(function(){document.querySelectorAll('[data-hc]').forEach(function(v){
+  var slides=v.querySelectorAll('.hc-slide'),thumbs=v.querySelectorAll('[data-hc-go]'),bar=v.querySelector('.hc-bar i'),n=0,x0=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,paused=false,t0=performance.now(),DUR=7000;
+  function go(k,user){n=(k+slides.length)%slides.length;
+    slides.forEach(function(s,i){var on=i===n;s.classList.toggle('is-on',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');s.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1;});});
+    thumbs.forEach(function(t,i){t.setAttribute('aria-pressed',String(i===n));});
+    v.querySelector('.hc-count').textContent=(n+1)+' / '+slides.length;v.querySelector('.hc-open').href=slides[n].querySelector('img').getAttribute('src');
+    var nx=slides[(n+1)%slides.length].querySelector('img');if(nx.loading==='lazy')nx.loading='eager';
+    var t=thumbs[n],st=t.parentNode;if(st.scrollWidth>st.clientWidth)st.scrollTo({left:t.offsetLeft-st.clientWidth/2+t.clientWidth/2,behavior:'smooth'});
+    if(user){auto=false;bar.style.width='0';}t0=performance.now();}
+  v.querySelectorAll('[data-hc-step]').forEach(function(b){b.addEventListener('click',function(){go(n+Number(b.getAttribute('data-hc-step')),true);});});
+  thumbs.forEach(function(t){t.addEventListener('click',function(){go(Number(t.getAttribute('data-hc-go')),true);});});
+  v.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(n+(e.key==='ArrowRight'?1:-1),true);}});
+  var st=v.querySelector('.hc-stage');
+  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(n+(dx<0?1:-1),true);x0=null;});
+  v.addEventListener('mouseenter',function(){paused=true;});v.addEventListener('mouseleave',function(){paused=false;t0=performance.now()-(parseFloat(bar.style.width)||0)/100*DUR;});
+  v.addEventListener('focusin',function(){paused=true;});v.addEventListener('focusout',function(){paused=false;});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)t0=performance.now();});
+  slides.forEach(function(s,i){if(i)s.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;});});
+  (function tick(now){if(auto){if(paused||document.hidden){t0=now-(parseFloat(bar.style.width)||0)/100*DUR;}else{var p=(now-t0)/DUR;if(p>=1){go(n+1,false);p=0;}bar.style.width=(p*100).toFixed(2)+'%';}}requestAnimationFrame(tick);})(performance.now());
+});})();
+</script>
 </body>
 </html>
