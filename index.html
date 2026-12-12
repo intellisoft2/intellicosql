@@ -524,6 +524,30 @@ section[id]{scroll-margin-top:24px}
 @media(max-width:960px){.hero-inner{padding:12px 0}.product-title-strip .wrap{padding-left:32px;padding-right:32px}}
 @media(max-width:640px){.product-title-strip .wrap{padding-left:20px;padding-right:20px}.product-title-strip{padding:30px 0 24px}.hero{padding:58px 0 68px}.hero-inner{padding:0}.hero p.lede{font-size:15px}.cta-row{width:100%}.cta-row .btn{text-align:center}.section-title{font-size:clamp(27px,8vw,34px)}.section-lead{font-size:15px}.pipeline{padding:44px 0}.poc-workspace,.poc-controls{padding:16px}.poc-lab-head{padding:20px 16px}.poc-panel-body{padding:12px}.compare th,.compare td{padding:12px}.final.final-left{padding:72px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Product title — presentation typography ===== */
+.product-title-strip{position:relative;overflow:hidden;padding:84px 0 72px;
+  background:radial-gradient(ellipse 900px 420px at 12% 0%,rgba(79,209,197,.10),transparent 62%),radial-gradient(ellipse 700px 380px at 95% 100%,rgba(232,163,61,.07),transparent 60%),var(--bg)}
+.product-title-strip::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 90% at 20% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 20% 40%,#000 20%,transparent 75%)}
+.product-title-strip .wrap{position:relative}
+.product-title-strip .brandline{font-size:13px;letter-spacing:.28em;margin-bottom:30px;flex-wrap:wrap}
+.product-title-strip .brandline .bl-tag{letter-spacing:.14em;font-size:11px;color:var(--text-dim);border:1px solid var(--line);padding:5px 10px;margin-left:6px}
+.product-title-strip h1.pt-title{font-family:var(--display);font-weight:700;font-size:clamp(60px,9.2vw,128px);line-height:.92;letter-spacing:-.055em;margin:0 0 30px;display:flex;align-items:flex-start}
+.pt-word{background:linear-gradient(180deg,#FFFFFF 0%,#E7ECF2 45%,#9FB0C2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.pt-co{background:linear-gradient(120deg,#7FE6DC 0%,#4FD1C5 45%,#2FA89D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt-tm{font-family:var(--mono);font-weight:500;font-size:.16em;letter-spacing:0;color:var(--teal);padding:0;margin:.45em 0 0 .12em;line-height:1}
+.product-title-strip p.pt-lede{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.35vw,32px);line-height:1.42;letter-spacing:-.012em;color:var(--text-dim);max-width:1040px;margin:0}
+.pt-lede .pt-strong{color:var(--text);font-weight:600}
+.pt-lede em{font-style:normal;color:var(--text);background:linear-gradient(transparent 68%,rgba(79,209,197,.28) 68%,rgba(79,209,197,.28) 92%,transparent 92%)}
+.pt-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pt-meta span{font:500 12px var(--mono);letter-spacing:.06em;color:var(--text-dim);border:1px solid var(--line);background:rgba(16,22,29,.7);padding:9px 14px}
+.pt-meta b{color:var(--teal);font-weight:600;margin-right:6px}
+.pt-meta span:nth-child(2) b{color:var(--amber)}
+@media(prefers-reduced-motion:no-preference){.pt-title,.pt-lede,.pt-meta{animation:ptIn .9s cubic-bezier(.2,.8,.2,1) both}.pt-lede{animation-delay:.12s}.pt-meta{animation-delay:.24s}}
+@keyframes ptIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.product-title-strip{padding:52px 0 44px}.product-title-strip h1.pt-title{font-size:clamp(48px,15vw,72px)}.product-title-strip p.pt-lede{font-size:20px}.product-title-strip .brandline{letter-spacing:.18em;font-size:11.5px}}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -535,9 +559,10 @@ section[id]{scroll-margin-top:24px}
 
 <section class="product-title-strip">
   <div class="wrap">
-    <div class="brandline">INTELLISOFT TECHNOLOGIES</div>
-    <h1>IntelliCoSQL™</h1>
-    <p>Governed conversational analytics for enterprise data — ask questions in natural language, generate trusted SQL, and turn authorized information into explainable insight.</p>
+    <div class="brandline">INTELLISOFT TECHNOLOGIES <span class="bl-tag">Enterprise Data Intelligence</span></div>
+    <h1 class="pt-title"><span class="pt-word">Intelli<span class="pt-co">Co</span>SQL</span><sup class="pt-tm">™</sup></h1>
+    <p class="pt-lede"><span class="pt-strong">Governed conversational analytics</span> for enterprise data — ask questions in <em>natural language</em>, generate <em>trusted SQL</em>, and turn authorized information into <em>explainable insight</em>.</p>
+    <div class="pt-meta"><span><b>Ask</b> in plain English</span><span><b>Validate</b> against your policies</span><span><b>Explain</b> every answer</span></div>
   </div>
 </section>
 
