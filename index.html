@@ -601,6 +601,13 @@ section[id]{scroll-margin-top:24px}
 .foot-grid h5.foot-brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:13px;letter-spacing:.04em;text-transform:none}
 .foot-brand img{filter:drop-shadow(0 0 6px rgba(0,200,255,.25))}
 @media(max-width:640px){.pt-mark{width:38px}.product-title-strip h1.pt-title{gap:12px}}
+.ready{margin-top:28px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:26px 28px}
+.ready h3{font:600 20px var(--display);margin:6px 0 8px}.ready p.lead{color:var(--text-dim);font-size:14px;line-height:1.65;max-width:860px;margin:0 0 18px}
+.ready-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ready-grid div{border-top:2px solid var(--line);padding-top:12px;font-size:13px;color:var(--text-dim);line-height:1.6}.ready-grid b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
+.ready .fine{font-size:12px;color:var(--text-faint);margin:18px 0 0;line-height:1.6}
+@media(max-width:860px){.ready-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.navcta{padding:7px 10px;font-size:11px;white-space:nowrap}nav .logo span{display:none}.ready{padding:20px 18px}}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -823,6 +830,7 @@ section[id]{scroll-margin-top:24px}
           <li>Identity-aware, role-based access aligned with enterprise authorization</li>
           <li>Read-only execution modes plus query allow/deny and workload policies</li>
           <li>Sensitive-data restrictions, encryption controls, and audit logging</li>
+          <li>Two-factor authentication, lockout, session timeout and periodic access reviews</li>
           <li>End-to-end traceability: question → semantic context → SQL → source → result → explanation</li>
         </ul>
         <div class="quote">“Conversational access should inherit enterprise controls — not bypass them.”</div>
@@ -851,6 +859,17 @@ section[id]{scroll-margin-top:24px}
       </div>
     </div>
     <figure class="shot reveal"><img src="img/governance.webp" width="2048" height="1152" alt="IntelliCoSQL security built into every query: a shield protecting data blocks with a lock" loading="lazy" decoding="async"><figcaption><span>Governed by design</span>Read-only validation, role-based access and a tamper-evident audit trail around every data store</figcaption></figure>
+    <div class="ready reveal" id="compliance">
+      <div class="eyebrow amber"><span class="tag">§04b</span> Compliance readiness</div>
+      <h3>Built with controls that support SOC&nbsp;2 and ISO/IEC&nbsp;27001 programs.</h3>
+      <p class="lead">IntelliCoSQL ships with the access, logging and review controls auditors ask about, mapped to SOC&nbsp;2 Trust Services Criteria and ISO/IEC&nbsp;27001:2022 Annex&nbsp;A, with live status and a one-click evidence pack.</p>
+      <div class="ready-grid">
+        <div><b>Identity &amp; access</b>Two-factor authentication (TOTP) that administrators can require, password policy and history, account lockout, idle session timeout, forced change of temporary passwords, and built-in periodic access reviews.</div>
+        <div><b>Logging &amp; evidence</b>Hash-chained audit trail verified daily, a data-access log for every question, settings changes recorded with before and after values, and an evidence pack with the control matrix, access reviews and incidents.</div>
+        <div><b>Data protection</b>Read-only enforcement, classification tags, field masking, row-level security, configurable retention with logged disposal, and server-side credential storage. Runs on Google infrastructure, which maintains SOC&nbsp;2 and ISO&nbsp;27001 certifications.</div>
+      </div>
+      <p class="fine">IntelliCoSQL is not itself SOC&nbsp;2 attested or ISO&nbsp;27001 certified, and using it does not make an organization compliant. Attestation and certification come from an independent audit of the whole organization, including policies and processes outside the product. The control matrix marks which controls the product enforces, which you operate, which are inherited from Google, and which are your organization's responsibility.</p>
+    </div>
   </div>
 </section>
 
