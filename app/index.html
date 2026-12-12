@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntelliCoSQL™ — Governed Conversational Analytics</title>
+<meta name="description" content="IntelliCoSQL™ by Intellisoft Technologies — ask enterprise data in plain English and get governed SQL, validated results and explainable answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* IntelliCoSQL™ console — "governed console" design system (matches the product page: blueprint dark, teal + amber) */
+:root{--bg:#0B0F14;--panel:#10161D;--panel-2:#141C25;--panel-3:#18212c;--line:#212C38;--line-soft:#171F29;--text:#E7ECF2;--dim:#8A97A6;--faint:#5d6875;
+--teal:#4FD1C5;--teal-d:#2FA89D;--teal-dim:rgba(79,209,197,.10);--teal-line:rgba(79,209,197,.35);--amber:#E8A33D;--amber-d:#C9842A;--amber-dim:rgba(232,163,61,.10);--amber-line:rgba(232,163,61,.38);
+--red:#F07167;--red-dim:rgba(240,113,103,.10);--red-line:rgba(240,113,103,.4);--green:#7BD88F;
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--r:3px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--text);font:400 14px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::selection{background:var(--teal-dim);color:var(--teal)}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mono{font-family:var(--mono)}.muted{color:var(--dim)}.faint{color:var(--faint)}.small{font-size:12.5px}.xs{font-size:11.5px}.right{text-align:right}.nowrap{white-space:nowrap}.hidden{display:none!important}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:'';width:16px;height:1px;background:var(--teal)}.eyebrow.amber:before{background:var(--amber)}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);background:transparent;font:500 12.5px var(--mono);letter-spacing:.02em;text-decoration:none;color:var(--text);white-space:nowrap;transition:all .15s}
+.btn:hover{border-color:var(--dim)}.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#06110F}.btn.primary:hover{background:#68e0d4}
+.btn.amber{border-color:var(--amber-line);color:var(--amber)}.btn.amber:hover{background:var(--amber);color:#1a1004}
+.btn.danger{border-color:var(--red-line);color:var(--red)}.btn.danger:hover{background:var(--red);color:#1a0705}
+.btn.ghost{border-color:transparent}.btn.ghost:hover{background:var(--panel-2)}.btn.sm{padding:5px 10px;font-size:11.5px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);outline:none}
+select{appearance:auto}textarea{resize:vertical;min-height:84px}input:focus,select:focus,textarea:focus{border-color:var(--teal-line)}
+textarea.code{font:12.5px/1.6 var(--mono);min-height:220px;tab-size:2}
+label.f{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}.field{margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1}.sp{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0}.check input{margin-top:4px;accent-color:var(--teal)}
+.help{font-size:12px;color:var(--faint);margin-top:5px}
+
+/* auth */
+.auth{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.auth-side{background:radial-gradient(ellipse 800px 500px at 10% -10%,rgba(79,209,197,.08),transparent 60%),radial-gradient(ellipse 600px 500px at 100% 100%,rgba(232,163,61,.05),transparent 60%),var(--bg);border-right:1px solid var(--line-soft);padding:44px 56px;display:flex;flex-direction:column;gap:30px}
+.auth-side h1{font-size:clamp(32px,3.6vw,48px);line-height:1.06;max-width:15ch}.auth-side h1 .hl{color:var(--teal)}
+.auth-side p{color:var(--dim);font-size:16px;max-width:48ch;margin:0}
+.auth-points{display:grid;gap:14px;margin-top:auto}.auth-points div{border-left:2px solid var(--teal);padding-left:14px;color:var(--dim);font-size:13.5px}.auth-points div:nth-child(2){border-color:var(--amber)}.auth-points b{color:var(--text);display:block;font-family:var(--display);font-size:15px}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:40px 24px;background:var(--panel)}
+.auth-card{width:100%;max-width:460px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--dim)}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.demo-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo-role{text-align:left;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.demo-role:hover{border-color:var(--teal-line)}
+.demo-role b{display:block;font-family:var(--display);font-size:15px;margin-bottom:3px}.demo-role span{font-size:12px;color:var(--dim)}
+@media(max-width:900px){.auth{grid-template-columns:1fr}.auth-side{padding:30px 22px}.auth-points{display:none}.demo-roles{grid-template-columns:1fr}}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:9px;font:500 14px var(--mono);letter-spacing:.03em;text-decoration:none;color:var(--text)}
+.brand .dot{width:8px;height:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 9px var(--teal)}.brand b{font-weight:600}.brand sup{font-size:8px;color:var(--faint)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line-soft);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{padding:20px 20px 6px}.side .org{padding:4px 20px 14px;font-size:12px;color:var(--dim);border-bottom:1px solid var(--line-soft)}
+.side .org .plan{display:inline-block;margin-top:5px;font:500 10px var(--mono);letter-spacing:.06em;color:var(--teal);border:1px solid var(--teal-line);padding:2px 6px;text-transform:uppercase}
+.nav{padding:8px 10px;display:grid;gap:1px}.nav .sec{font:500 10px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.12em;padding:14px 10px 5px}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:var(--r);color:var(--dim);text-decoration:none;font-size:13.5px}
+.nav a:hover{background:var(--panel-2);color:var(--text)}.nav a.active{background:var(--teal-dim);color:var(--teal);box-shadow:inset 2px 0 0 var(--teal)}
+.nav .cnt:empty{display:none}.nav .cnt{font:500 10.5px var(--mono);background:var(--amber-dim);color:var(--amber);border-radius:99px;padding:1px 7px}
+.side-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--dim)}.side-foot b{color:var(--text)}
+.side-foot .prof{margin-top:6px;font:500 10.5px var(--mono);color:var(--amber)}
+.side-foot button{margin-top:10px;background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;border-radius:var(--r);font:500 11px var(--mono)}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;padding:14px 26px;border-bottom:1px solid var(--line-soft);background:rgba(11,15,20,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.top h1{font-size:19px;flex:1}.menu-btn{display:none}
+.content{padding:24px 26px 60px;max-width:1340px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;left:-260px;width:250px;z-index:40;transition:left .2s}.side.open{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}.menu-btn{display:inline-flex}.content{padding:18px 14px 50px}.top{padding:12px 14px}}
+
+/* cards & tables */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16px;margin-bottom:12px}.card h3{font-size:14.5px;margin-bottom:8px}
+.card.flush{padding:0}.card-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-soft)}.card-head h2{margin:0;flex:1}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+.tbl th{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--panel-2);position:sticky;top:0}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--panel-2)}.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12.5px}
+.tbl-wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:var(--r)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.kpi:after{content:'';position:absolute;left:0;bottom:0;width:34px;height:2px;background:var(--teal)}.kpi.amber:after{background:var(--amber)}
+.kpi .l{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}.kpi .v{font:600 26px var(--display);margin-top:6px}.kpi .s{font-size:12px;color:var(--dim)}
+.empty{padding:40px 20px;text-align:center;color:var(--dim)}.empty b{display:block;font-family:var(--display);color:var(--text);font-size:16px;margin-bottom:6px}
+.loading{padding:40px;text-align:center;color:var(--dim)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--amber-line);background:var(--amber-dim);padding:10px 14px;border-radius:var(--r);margin-bottom:16px;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:5px;font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--dim);white-space:nowrap}
+.st.answered,.st.allow,.st.pass,.st.ok,.st.active,.st.published,.st.approved{border-color:var(--teal-line);color:var(--teal)}
+.st.denied,.st.deny,.st.fail,.st.error,.st.rejected,.st.suspended,.st.disabled{border-color:var(--red-line);color:var(--red)}
+.st.pending_approval,.st.warn,.st.sql_only,.st.clarify,.st.ready_for_review,.st.trial,.st.unanswerable{border-color:var(--amber-line);color:var(--amber)}
+.st.info{color:var(--dim)}
+.pill{display:inline-block;font:500 11px var(--mono);border:1px solid var(--line);padding:3px 8px;border-radius:2px;color:var(--dim);margin:0 6px 6px 0}
+.pill.tag{border-color:var(--amber-line);color:var(--amber)}
+pre.sql{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.7 var(--mono);color:#B9C4D0;background:var(--bg);border:1px solid var(--line);border-left:2px solid var(--teal);padding:12px 14px;border-radius:var(--r);max-height:460px;overflow:auto}
+pre.sql.blocked{border-left-color:var(--red)}
+pre.sql .kw{color:var(--teal)}pre.sql .fn{color:var(--amber)}pre.sql .str{color:#9fd49a}pre.sql .num{color:#d7b4f5}pre.sql .cm{color:var(--faint)}
+
+/* ask workspace */
+.ask{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+@media(max-width:1100px){.ask{grid-template-columns:1fr}.ask .convs{display:none}}
+.convs{position:sticky;top:76px}
+.convs .new{width:100%;justify-content:center;margin-bottom:12px}
+.convs .list{display:grid;gap:2px;max-height:calc(100vh - 220px);overflow:auto}
+.convs .c{display:block;padding:8px 10px;border-radius:var(--r);color:var(--dim);text-decoration:none;font-size:13px;border:1px solid transparent}
+.convs .c:hover{background:var(--panel-2)}.convs .c.active{border-color:var(--teal-line);color:var(--text);background:var(--teal-dim)}
+.convs .c small{display:block;font:500 10.5px var(--mono);color:var(--faint)}
+.thread{display:flex;flex-direction:column;gap:16px;min-width:0}
+.srcbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:var(--r)}
+.srcbar select{width:auto;min-width:240px}.srcbar .mode{margin-left:auto}
+.welcome{border:1px dashed var(--line);border-radius:var(--r);padding:26px}
+.welcome h2{font-size:22px;margin:8px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--bg);border:1px solid var(--line);color:var(--dim);padding:7px 11px;border-radius:2px;font:500 12px var(--mono);text-align:left}
+.chip:hover{border-color:var(--teal-line);color:var(--teal)}
+.q{align-self:flex-end;max-width:80%;background:var(--panel-2);border:1px solid var(--line);padding:10px 14px;border-radius:var(--r);font-size:14.5px}
+.q small{display:block;font:500 10px var(--mono);color:var(--faint);margin-bottom:3px;letter-spacing:.06em}
+.turn{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.turn.denied{border-color:var(--red-line)}.turn.pending_approval,.turn.sql_only,.turn.clarify{border-color:var(--amber-line)}
+.stages{display:flex;gap:0;border-bottom:1px solid var(--line-soft);overflow-x:auto}
+.stage{flex:1;min-width:92px;padding:8px 10px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-right:1px solid var(--line-soft);white-space:nowrap}
+.stage:last-child{border-right:0}.stage b{display:block;color:var(--teal);font-weight:500;font-size:10.5px}.stage.off b{color:var(--faint)}.stage.bad b{color:var(--red)}.stage.wait b{color:var(--amber)}
+.turn-body{padding:18px 20px}
+.headline{font:600 19px/1.35 var(--display);margin-bottom:8px}.turn.denied .headline{color:var(--red)}.turn.pending_approval .headline,.turn.sql_only .headline{color:var(--amber);font-size:16px}
+.bullets{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:13.5px}.bullets li{margin:3px 0}
+.tkpis{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}.tkpi{border:1px solid var(--line-soft);background:var(--bg);padding:9px 13px;border-radius:var(--r);min-width:130px}
+.tkpi span{display:block;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}.tkpi b{font:600 18px var(--display)}
+.ptabs{display:flex;gap:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--panel-2);overflow-x:auto}
+.ptab{background:none;border:0;border-right:1px solid var(--line-soft);padding:9px 14px;font:500 11px var(--mono);letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+.ptab.active{color:var(--teal);background:var(--panel);box-shadow:inset 0 -2px 0 var(--teal)}
+.ppane{padding:16px 20px}
+.interp{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:13px}.interp dt{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-top:2px}.interp dd{margin:0}.interp dd small{color:var(--faint);display:block}
+.checks{display:grid;gap:6px}.chk{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:13px;align-items:start}.chk b{font-weight:600}.chk .d{color:var(--dim);font-size:12.5px}
+.steps{margin:0;padding-left:20px;font-size:13.5px;color:var(--text)}.steps li{margin:4px 0}
+.lineage{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 11px var(--mono)}.lineage span{border:1px solid var(--line);background:var(--bg);padding:6px 9px;color:var(--dim)}.lineage i{font-style:normal;color:var(--teal)}
+.turn-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line-soft)}
+.composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding-top:16px}
+.composer form{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.composer textarea{border:0;min-height:44px;max-height:160px;background:transparent;resize:none;font-size:15px;padding:8px}
+.composer .prompt{color:var(--teal);font:600 16px var(--mono);padding:9px 2px 0 8px}
+.drvsteps{display:grid;gap:10px}.drvstep{border:1px solid var(--line-soft);border-radius:var(--r);padding:10px 12px;background:var(--bg)}
+
+/* charts */
+.chart{margin:14px 0 4px}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-bottom:6px}.chart .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;pointer-events:none;background:var(--panel-3);border:1px solid var(--line);padding:7px 10px;border-radius:var(--r);font-size:12px;z-index:90;box-shadow:0 6px 20px rgba(0,0,0,.4);display:none;max-width:280px}
+.tip b{display:block;font-family:var(--display)}
+
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,9,.7);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:60;overflow:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);width:100%;max-width:640px;padding:22px 24px;position:relative}.modal.wide{max-width:920px}
+.modal h2{font-size:18px;margin-bottom:12px}.modal .x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--dim);font-size:22px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--panel-3);border:1px solid var(--teal-line);color:var(--text);padding:10px 16px;border-radius:var(--r);z-index:99;font-size:13.5px;max-width:90vw;display:none}.toast.bad{border-color:var(--red-line)}
+.dial{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dial label{border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer;display:block;background:var(--bg)}
+.dial input{display:none}.dial label b{display:block;font-family:var(--display);font-size:14px}.dial label span{font-size:12px;color:var(--dim)}.dial label.on{border-color:var(--amber);background:var(--amber-dim)}
+@media(max-width:800px){.dial{grid-template-columns:1fr 1fr}}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.src{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}.src.def{border-color:var(--teal-line)}.src h3{font-size:15px;margin:6px 0 4px}
+.report{background:#fff;color:#17202b;padding:40px 44px;border-radius:var(--r);font-family:var(--body)}.report h1{font-size:26px;color:#0B0F14}.report h2{font-size:15px;margin:22px 0 8px;color:#0B0F14;border-bottom:1px solid #dde3ea;padding-bottom:5px}
+.report .meta{font:12px var(--mono);color:#5d6875}.report pre{background:#f3f6f8;border:1px solid #dde3ea;padding:12px;font:11.5px/1.6 var(--mono);white-space:pre-wrap;border-radius:3px}
+.report table{border-collapse:collapse;width:100%;font-size:12.5px}.report th,.report td{border-bottom:1px solid #e5eaef;padding:6px 8px;text-align:left}.report th{background:#f3f6f8;font:600 10.5px var(--mono);text-transform:uppercase}
+.report .rk{display:flex;gap:10px;flex-wrap:wrap}.report .rk div{border:1px solid #dde3ea;padding:10px 14px;border-radius:3px}.report .rk b{display:block;font:600 20px var(--display)}.report .rk span{font:10px var(--mono);text-transform:uppercase;color:#5d6875}
+@media print{body *{visibility:hidden}.report,.report *{visibility:visible}.report{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div style="padding:30vh 0;text-align:center;font-family:system-ui;color:#8A97A6;background:#0B0F14;min-height:100vh">Loading IntelliCoSQL…</div>
+<script>/* IntelliCoSQL™ console. Runs inside Apps Script (google.script.run) or on GitHub Pages (fetch → Apps Script web app). */
+(function () {
+'use strict';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxvbToMNs31kvyS3C-BQeKWUNxv4UztxOOghKHPdDPg0ihnqKVXKO-zvJc1BKwGtA4/exec';
+var VERSION = '1.0.0';
+var S = { token: null, session: null, route: 'ask', sources: null, connId: null, convId: null, turns: [] };
+var useGas = !/^https?:/.test(API_URL) && typeof google !== 'undefined' && google.script && google.script.run;
+
+/* ---------------- transport ---------------- */
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function call(action, payload) {
+  payload = payload || {};
+  return new Promise(function (resolve, reject) {
+    var done = function (r) {
+      if (!r) return reject(new Error('Empty response'));
+      if (r.ok) return resolve(r.data);
+      var e = new Error(r.error || 'Request failed'); e.code = r.code;
+      if (r.code === 'auth' && S.token && action !== 'auth.logout') { signOutLocal(); toast('Your session ended. Please sign in again.', true); }
+      reject(e);
+    };
+    if (useGas) google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { reject(new Error((e && e.message) || String(e))); }).api(action, payload, S.token);
+    else if (/^https?:/.test(API_URL)) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload, token: S.token }), redirect: 'follow' })
+      .then(function (r) { return r.json(); }).then(done).catch(function () { reject(new Error('Could not reach the IntelliCoSQL service. Check your connection and try again.')); });
+    else reject(new Error('This page is not connected to an IntelliCoSQL service yet.'));
+  });
+}
+
+/* ---------------- helpers ---------------- */
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function when(iso) { if (!iso) return '—'; var d = new Date(iso); if (isNaN(d)) return iso; var s = (Date.now() - d) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; if (s < 86400 * 7) return Math.floor(s / 86400) + 'd ago'; return d.toLocaleDateString(); }
+function dt(iso) { if (!iso) return '—'; var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function fmt(v, f) {
+  if (v == null || v === '') return '—';
+  if (f && f.indexOf('period:') === 0) return periodLabel(v, f.slice(7));
+  if (typeof v !== 'number') return String(v);
+  if (f === 'money') { var a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e9 ? '$' + (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? '$' + (a / 1e6).toFixed(2) + 'M' : '$' + a.toLocaleString(undefined, { maximumFractionDigits: a >= 1000 ? 0 : 2 })); }
+  if (f === 'pct') return (Math.round(v * 10) / 10) + '%';
+  return v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+function periodLabel(s, g) { s = String(s); var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(s.slice(5, 7)) - 1]; if (g === 'year') return s.slice(0, 4); if (g === 'quarter') return 'Q' + (Math.floor((Number(s.slice(5, 7)) - 1) / 3) + 1) + ' ' + s.slice(0, 4); if (g === 'week') return m + ' ' + Number(s.slice(8, 10)); return m + ' ' + s.slice(2, 4); }
+var toastT;
+function toast(msg, bad) { var t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, bad ? 5500 : 2600); }
+function perm(p) { return S.session && S.session.perms[p]; }
+var STATUS = { answered: 'Answered', denied: 'Blocked by policy', pending_approval: 'Awaiting approval', sql_only: 'SQL ready — run it', clarify: 'Needs clarification', unanswerable: 'Not understood', error: 'Source error', rejected: 'Declined', ready_for_review: 'Ready for review', published: 'Published', archived: 'Archived' };
+function st(status, label) { return '<span class="st ' + esc(status) + '">' + esc(label || STATUS[status] || status) + '</span>'; }
+function download(name, mime, content) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+function busy(btn, on) { if (!btn) return; if (on) { btn.dataset.t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + btn.dataset.t; } else { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; } }
+function act(btn, promise, okMsg) { busy(btn, true); return promise.then(function (r) { busy(btn, false); if (okMsg) toast(okMsg); return r; }, function (e) { busy(btn, false); toast(e.message, true); throw e; }); }
+function formData(form) { var o = {}; $$('[name]', form).forEach(function (el) { if (el.type === 'checkbox') o[el.name] = el.checked; else if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value; }); return o; }
+function modal(html, onMount, wide) {
+  var bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = '<div class="modal' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button>' + html + '</div>';
+  document.body.appendChild(bg);
+  var close = function () { bg.remove(); document.removeEventListener('keydown', key); };
+  var key = function (e) { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', key);
+  $('.x', bg).onclick = close; bg.addEventListener('mousedown', function (e) { if (e.target === bg) close(); });
+  if (onMount) onMount($('.modal', bg), close);
+  return close;
+}
+function ask(title, label, opts) {
+  opts = opts || {};
+  return new Promise(function (resolve) {
+    modal('<h2>' + esc(title) + '</h2><p class="muted">' + esc(opts.help || '') + '</p><div class="field"><label class="f">' + esc(label) + '</label><textarea id="askv" placeholder="' + esc(opts.placeholder || '') + '">' + esc(opts.value || '') + '</textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" id="askc">Cancel</button><button class="btn ' + (opts.danger ? 'danger' : 'primary') + '" id="asko">' + esc(opts.ok || 'Continue') + '</button></div>', function (m, close) {
+      $('#askv', m).focus();
+      $('#askc', m).onclick = function () { close(); resolve(null); };
+      $('#asko', m).onclick = function () { var v = $('#askv', m).value.trim(); if (opts.required !== false && !v) { toast('Please fill this in.', true); return; } close(); resolve(v); };
+    });
+  });
+}
+function confirmBox(title, text, ok, danger) { return new Promise(function (resolve) { modal('<h2>' + esc(title) + '</h2><p class="muted">' + esc(text) + '</p><div class="row" style="justify-content:flex-end"><button class="btn" id="cc">Cancel</button><button class="btn ' + (danger ? 'danger' : 'primary') + '" id="co">' + esc(ok || 'Confirm') + '</button></div>', function (m, close) { $('#cc', m).onclick = function () { close(); resolve(false); }; $('#co', m).onclick = function () { close(); resolve(true); }; }); }); }
+
+var KW = /\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|INNER JOIN|ON|AND|OR|NOT|AS|WITH|CASE|WHEN|THEN|ELSE|END|IN|IS|NULL|DISTINCT|DESC|ASC|UNION|ALL|BETWEEN|LIKE|OVER|PARTITION BY|NULLS LAST|DATE|INTERVAL|FETCH FIRST|ROWS ONLY|TOP|OFFSET)\b/g;
+function hl(sql) {
+  var parts = String(sql || '').split(/('(?:[^']|'')*')/);
+  return parts.map(function (p, i) {
+    if (i % 2) return '<span class="str">' + esc(p) + '</span>';
+    return esc(p).replace(/(--[^\n]*)/g, '<span class="cm">$1</span>').replace(KW, '<span class="kw">$1</span>').replace(/\b(SUM|COUNT|AVG|MIN|MAX|ROUND|NULLIF|COALESCE|DATE_TRUNC|EXTRACT|RANK|ROW_NUMBER|LAG|LEAD|CAST|TRUNC|DATEFROMPARTS|DATE_FORMAT)(?=\()/g, '<span class="fn">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="num">$1</span>');
+  }).join('');
+}
+
+/* ---------------- charts (SVG) ---------------- */
+var C1 = '#2FA89D', C2 = '#C9842A';
+function chartHtml(spec, result) {
+  if (!spec || !result || !result.rows || !result.rows.length) return '';
+  if (spec.type !== 'bar' && spec.type !== 'line') return '';
+  var rows = result.rows.slice(0, spec.type === 'line' ? 120 : 30), f = result.formats || {}, xKeys = spec.x || [];
+  var labels = rows.map(function (r) { return xKeys.map(function (k) { return fmt(r[k], f[k]); }).join(' · '); });
+  var series = spec.series.filter(function (s) { return rows.some(function (r) { return typeof r[s.key] === 'number'; }); });
+  if (!series.length) return '';
+  var all = []; series.forEach(function (s) { rows.forEach(function (r) { if (typeof r[s.key] === 'number') all.push(r[s.key]); }); });
+  var max = Math.max.apply(null, all.concat([0])), min = Math.min.apply(null, all.concat([0]));
+  var nice = niceScale(min, max), W = 760, H = 260, padL = 64, padB = spec.type === 'bar' && labels.some(function (l) { return l.length > 9; }) ? 56 : 30, padT = 10, padR = 12;
+  var iw = W - padL - padR, ih = H - padT - padB, y = function (v) { return padT + ih - (v - nice.min) / (nice.max - nice.min) * ih; };
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chart of ' + esc(series.map(function (s) { return s.name; }).join(' and ')) + '">';
+  nice.ticks.forEach(function (t) { out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#1d2731" stroke-width="1"/><text x="' + (padL - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="10.5" fill="#5d6875" font-family="JetBrains Mono,monospace">' + esc(fmt(t, series[0].format || spec.format || f[series[0].key])) + '</text>'; });
+  var n = rows.length, step = iw / n;
+  if (spec.type === 'bar') {
+    var gw = Math.min(step * 0.7, 64), bw = (gw - (series.length - 1) * 2) / series.length;
+    rows.forEach(function (r, i) {
+      var gx = padL + i * step + (step - gw) / 2;
+      series.forEach(function (s, si) {
+        var v = r[s.key]; if (typeof v !== 'number') return;
+        var y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v)), x = gx + si * (bw + 2), h = Math.max(1, y1 - y0);
+        out += '<path d="' + barPath(x, y0, bw, h, v >= 0) + '" fill="' + (si ? C2 : C1) + '" data-tip="' + esc('<b>' + labels[i] + '</b>' + s.name + ': ' + fmt(v, s.format || spec.format || f[s.key])) + '"/>';
+      });
+      var lab = labels[i].length > 14 ? labels[i].slice(0, 13) + '…' : labels[i];
+      if (n <= 16 || i % Math.ceil(n / 16) === 0) out += '<text x="' + (gx + gw / 2) + '" y="' + (H - padB + 14) + '" text-anchor="' + (padB > 40 ? 'end' : 'middle') + '" ' + (padB > 40 ? 'transform="rotate(-28 ' + (gx + gw / 2) + ' ' + (H - padB + 14) + ')"' : '') + ' font-size="10.5" fill="#8A97A6">' + esc(lab) + '</text>';
+    });
+  } else {
+    series.forEach(function (s, si) {
+      var pts = rows.map(function (r, i) { return typeof r[s.key] === 'number' ? [padL + i * step + step / 2, y(r[s.key])] : null; }).filter(Boolean);
+      out += '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="' + (si ? C2 : C1) + '" stroke-width="2" stroke-linejoin="round"/>';
+      if (pts.length <= 40) pts.forEach(function (p) { out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="' + (si ? C2 : C1) + '" stroke="#10161D" stroke-width="2"/>'; });
+    });
+    rows.forEach(function (r, i) {
+      var x = padL + i * step;
+      out += '<rect x="' + x + '" y="' + padT + '" width="' + step + '" height="' + ih + '" fill="transparent" data-tip="' + esc('<b>' + labels[i] + '</b>' + series.map(function (s) { return s.name + ': ' + fmt(r[s.key], s.format || spec.format || f[s.key]); }).join('<br>')) + '"/>';
+      if (n <= 14 || i % Math.ceil(n / 12) === 0) out += '<text x="' + (x + step / 2) + '" y="' + (H - padB + 14) + '" text-anchor="middle" font-size="10.5" fill="#8A97A6">' + esc(labels[i]) + '</text>';
+    });
+  }
+  out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(0 < nice.min ? nice.min : 0) + '" y2="' + y(0 < nice.min ? nice.min : 0) + '" stroke="#38434f"/></svg>';
+  var legend = series.length > 1 ? '<div class="legend">' + series.map(function (s, si) { return '<span><i style="background:' + (si ? C2 : C1) + '"></i>' + esc(s.name) + '</span>'; }).join('') + '</div>' : '';
+  return '<div class="chart">' + legend + out + '</div>';
+}
+function barPath(x, y, w, h, up) { var r = Math.min(4, w / 2, h); if (up) return 'M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z'; return 'M' + x + ',' + y + 'V' + (y + h - r) + 'Q' + x + ',' + (y + h) + ' ' + (x + r) + ',' + (y + h) + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + (y + h) + ' ' + (x + w) + ',' + (y + h - r) + 'V' + y + 'Z'; }
+function niceScale(min, max) { if (min === max) { max = max || 1; } var span = max - min, step = Math.pow(10, Math.floor(Math.log10(span / 4))), err = span / 4 / step; step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1; var lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, t = []; for (var v = lo; v <= hi + step / 2; v += step) t.push(Math.round(v * 1e6) / 1e6); return { min: lo, max: hi, ticks: t }; }
+document.addEventListener('mousemove', function (e) {
+  var t = e.target && e.target.getAttribute && e.target.getAttribute('data-tip'), tip = $('#tip');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; document.body.appendChild(tip); }
+  if (t) { tip.innerHTML = t; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } else tip.style.display = 'none';
+});
+function tableHtml(result, max) {
+  if (!result || !result.columns || !result.columns.length) return '<div class="muted small">No rows.</div>';
+  var f = result.formats || {}, rows = result.rows.slice(0, max || 200);
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr>' + result.columns.map(function (c) { return '<th>' + esc(c.replace(/_/g, ' ')) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr>' + result.columns.map(function (c) { var v = r[c]; return '<td class="' + (typeof v === 'number' ? 'num' : '') + '">' + esc(fmt(v, f[c])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+    ((result.total || rows.length) > rows.length ? '<div class="help">Showing ' + rows.length + ' of ' + result.total + ' rows' + (result.rows.length < result.total ? ' (the evidence record keeps the first ' + result.rows.length + ')' : '') + '.</div>' : '');
+}
+function toCsv(result) { return [result.columns].concat(result.rows.map(function (r) { return result.columns.map(function (c) { return r[c]; }); })).map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'); }
+
+/* ---------------- auth ---------------- */
+function signOutLocal() { S.token = null; S.session = null; S.sources = null; S.convId = null; S.turns = []; store('cs_token', null); renderAuth(); }
+function startSession(sess) { S.token = sess.token; S.session = sess; store('cs_token', sess.token); if (!location.hash || location.hash === '#') location.hash = '#ask'; renderShell(); }
+var PERSONAS = [['exec', 'Executive', 'Enterprise access across every domain · Agent autonomy'], ['analyst', 'Sales Analyst', 'SQL studio, semantic layer and benchmarks'], ['regional', 'Regional Manager', 'Northeast only — every query is row-filtered'], ['restricted', 'Restricted User', 'Aggregates only · no customer-level or financial detail'], ['approver', 'Data Steward', 'Reviews and releases held queries'], ['auditor', 'Auditor', 'Audit chain, lineage and evidence']];
+function renderAuth(tab) {
+  tab = tab || (/start=trial/.test(location.search) ? 'trial' : /start=demo/.test(location.search) ? 'demo' : 'signin');
+  document.body.innerHTML = '<div class="auth"><div class="auth-side">' +
+    '<a class="brand" href="https://cosql.intellisoft-tech.com/"><span class="dot"></span><b>IntelliCoSQL</b><sup>™</sup><span class="faint">/ Intellisoft</span></a>' +
+    '<div><div class="eyebrow" style="margin-bottom:16px">Governed conversational analytics</div><h1>Ask your enterprise data. Get <span class="hl">trusted</span> answers.</h1><p style="margin-top:18px">Plain-English questions become governed SQL, validated against your access policies, executed only on authorized data, and returned with an explanation you can audit.</p></div>' +
+    '<div class="auth-points"><div><b>Semantic layer first</b>Approved metric definitions and business terms travel with every question.</div><div><b>Policy gate in the path</b>Read-only checks, row-level security, restricted fields and limits are enforced before anything runs.</div><div><b>Evidence for every answer</b>Question → interpretation → SQL → source → result → explanation, hash-chained in the audit trail.</div></div>' +
+    '<div class="xs faint">by Intellisoft Technologies · v' + esc(VERSION) + '</div></div>' +
+    '<div class="auth-main"><div class="auth-card"><div class="tabs"><button class="tab" data-t="signin">Sign in</button><button class="tab" data-t="trial">Start free trial</button><button class="tab" data-t="demo">Explore demo</button></div><div id="authBody"></div></div></div></div>';
+  $$('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.t === tab); b.onclick = function () { renderAuth(b.dataset.t); }; });
+  var body = $('#authBody');
+  if (tab === 'signin') {
+    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:16px">Sign in to your workspace</h2><form id="f"><div class="field"><label class="f">Work email</label><input type="email" name="email" autocomplete="username" required></div><div class="field"><label class="f">Password</label><input type="password" name="password" autocomplete="current-password" required></div><div id="orgPick"></div><button class="btn primary" style="width:100%;justify-content:center;padding:11px">Sign in →</button></form><p class="muted small" style="margin-top:14px">No account yet? <a href="#" data-go="trial">Start a free 14-day trial</a> or <a href="#" data-go="demo">explore the demo workspace</a>.</p>';
+    $('#f').onsubmit = function (e) {
+      e.preventDefault(); var p = formData(this), btn = $('button.primary', this);
+      act(btn, call('auth.login', p)).then(function (r) {
+        if (r.chooseOrg) { $('#orgPick').innerHTML = '<div class="field"><label class="f">Organization</label><select name="orgId">' + r.chooseOrg.map(function (o) { return '<option value="' + esc(o.orgId) + '">' + esc(o.name) + ' — ' + esc(o.role) + '</option>'; }).join('') + '</select></div>'; toast('Choose the organization to open.'); return; }
+        startSession(r);
+      });
+    };
+  } else if (tab === 'trial') {
+    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:6px">Start your free trial</h2><p class="muted" style="margin:0 0 16px">14 days · 1,000 questions · every feature. No card required.</p><form id="f"><div class="field"><label class="f">Organization</label><input type="text" name="orgName" required></div><div class="grid2"><div class="field"><label class="f">Industry</label><select name="industry"><option>Commercial</option><option>Federal Government</option><option>State &amp; Local Government</option><option>Financial Services</option><option>Healthcare</option><option>Insurance</option><option>Energy &amp; Utilities</option></select></div><div class="field"><label class="f">Your name</label><input type="text" name="name" required></div></div><div class="field"><label class="f">Work email</label><input type="email" name="email" required></div><div class="field"><label class="f">Password (10+ characters)</label><input type="password" name="password" minlength="10" required autocomplete="new-password"></div><button class="btn primary" style="width:100%;justify-content:center;padding:11px">Create workspace →</button></form><p class="muted small" style="margin-top:12px">Your workspace starts with a synthetic revenue domain, four access profiles and a benchmark library, so you can ask questions straight away. Then upload CSV datasets or connect BigQuery, PostgreSQL, MySQL, SQL Server, Oracle, Snowflake or Databricks.</p>';
+    $('#f').onsubmit = function (e) { e.preventDefault(); act($('button.primary', this), call('auth.signup', formData(this)), 'Workspace created').then(startSession); };
+  } else {
+    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:6px">Explore the demo workspace</h2><p class="muted" style="margin:0 0 16px">Northwind Enterprises (fictitious) — four governed data domains: revenue, federal programs, payments &amp; fraud, and healthcare claims. Pick a persona to see what its access profile allows. Activity resets daily.</p><div class="demo-roles">' +
+      PERSONAS.map(function (r) { return '<button class="demo-role" data-r="' + r[0] + '"><b>' + r[1] + '</b><span>' + r[2] + '</span></button>'; }).join('') + '</div>';
+    $$('.demo-role').forEach(function (b) { b.onclick = function () { act(b, call('auth.demo', { persona: b.dataset.r })).then(startSession); }; });
+  }
+  $$('[data-go]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); renderAuth(a.dataset.go); }; });
+}
+
+/* ---------------- shell & routing ---------------- */
+var NAV = [
+  ['Analyze', [['ask', 'Ask IntelliCoSQL', 'ask'], ['overview', 'Overview'], ['approvals', 'Approvals', 'approve', true], ['reports', 'Reports', 'reports'], ['library', 'Trusted queries']]],
+  ['Build', [['studio', 'SQL studio', 'sql'], ['sources', 'Data sources & catalog', 'catalog.view'], ['semantic', 'Semantic layer', 'catalog.view'], ['bench', 'PoC benchmarks', 'bench']]],
+  ['Govern', [['policies', 'Access policies', 'policies'], ['audit', 'Audit trail', 'audit'], ['users', 'People', 'users'], ['settings', 'Settings'], ['platform', 'Platform', 'platform']]]
+];
+function renderShell() {
+  var s = S.session, o = s.org;
+  document.body.innerHTML = '<div class="shell"><aside class="side" id="side"><a class="brand" href="#ask"><span class="dot"></span><b>IntelliCoSQL</b><sup>™</sup></a><div class="org">' + esc(o.name) + '<br><span class="plan">' + esc(o.demo ? 'Demo' : o.planLabel) + '</span></div><nav class="nav">' +
+    NAV.map(function (sec) {
+      var items = sec[1].filter(function (i) { return !i[2] || (i[2] === 'platform' ? s.platform : s.perms[i[2]]); });
+      if (!items.length) return '';
+      return '<div class="sec">' + sec[0] + '</div>' + items.map(function (i) { return '<a href="#' + i[0] + '" data-r="' + i[0] + '">' + i[1] + (i[3] ? '<span class="cnt" id="cnt-' + i[0] + '"></span>' : '') + '</a>'; }).join('');
+    }).join('') + '</nav><div class="side-foot"><b>' + esc(s.user.name) + '</b><br>' + esc(s.user.roleLabel) + ' · ' + esc(s.user.email) + '<div class="prof">' + esc(s.profile.name) + '</div><div class="xs faint">Autonomy: ' + esc(({ assist: 'Assist', review: 'Review', trusted: 'Trusted Query', agent: 'Agent' })[s.profile.autonomy] || s.profile.autonomy) + '</div><button id="signout">Sign out</button></div></aside>' +
+    '<div class="main"><header class="top"><button class="btn ghost sm menu-btn" id="menu">☰</button><h1 id="title">Ask</h1><span class="xs faint mono">v' + esc(VERSION) + '</span></header><div class="content" id="view"></div></div></div>';
+  $('#signout').onclick = function () { call('auth.logout').catch(function () {}); signOutLocal(); };
+  $('#menu').onclick = function () { $('#side').classList.toggle('open'); };
+  route();
+}
+window.addEventListener('hashchange', function () { if (S.session) route(); });
+function route() {
+  var h = (location.hash || '#ask').slice(1), parts = h.split('/');
+  S.route = parts[0] || 'ask';
+  $$('.nav a').forEach(function (a) { a.classList.toggle('active', a.dataset.r === S.route); });
+  if ($('#side')) $('#side').classList.remove('open');
+  var v = $('#view'); v.innerHTML = '<div class="loading"><span class="spin"></span> Loading…</div>';
+  var views = { ask: vAsk, overview: vOverview, approvals: vApprovals, reports: vReports, report: vReport, library: vLibrary, studio: vStudio, sources: vSources, catalog: vCatalog, semantic: vSemantic, bench: vBench, policies: vPolicies, audit: vAudit, users: vUsers, settings: vSettings, platform: vPlatform, turn: vTurn };
+  (views[S.route] || vAsk)(v, parts[1]);
+  refreshCounts();
+  if (S.route !== 'ask') window.scrollTo(0, 0);
+}
+function title(t) { $('#title').textContent = t; document.title = t + ' · IntelliCoSQL'; }
+function fail(v) { return function (e) { v.innerHTML = '<div class="empty"><b>Could not load this page</b>' + esc(e.message) + '</div>'; }; }
+function refreshCounts() { if (!perm('approve')) return; call('approvals.list', {}).then(function (r) { var el = $('#cnt-approvals'); if (el) el.textContent = r.length || ''; }).catch(function () {}); }
+function banner() {
+  var o = S.session.org;
+  if (o.demo) return '<div class="banner"><span><b>Demo workspace.</b> Signed in as ' + esc(S.session.user.name) + ' (' + esc(S.session.profile.name) + '). All data is synthetic; configuration is read-only and activity resets daily.</span><a class="btn sm amber" href="#" id="leaveDemo">Start your own free trial</a></div>';
+  if (o.plan === 'trial') { var days = Math.max(0, Math.ceil((new Date(o.trialEnds) - Date.now()) / 86400000)); return '<div class="banner"><span><b>Free trial:</b> ' + days + ' day' + (days === 1 ? '' : 's') + ' left · ' + o.queriesUsed + ' of ' + o.queryQuota + ' questions used.</span><a class="btn sm amber" href="https://www.intellisoft-tech.com/contact-us" target="_blank" rel="noopener">Talk to Intellisoft about a plan</a></div>'; }
+  return '';
+}
+function wireBanner() { var l = $('#leaveDemo'); if (l) l.onclick = function (e) { e.preventDefault(); call('auth.logout').catch(function () {}); S.token = null; S.session = null; store('cs_token', null); renderAuth('trial'); }; }
+function loadSources() { if (S.sources) return Promise.resolve(S.sources); return call('ask.sources').then(function (r) { S.sources = r; if (!S.connId || !r.some(function (x) { return x.id === S.connId; })) { var d = r.filter(function (x) { return x.isDefault; })[0] || r[0]; S.connId = d ? d.id : null; } return r; }); }
+function srcSelect(id, sel, all) { return '<select id="' + id + '">' + (S.sources || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === sel ? ' selected' : '') + '>' + esc(s.name) + (s.domain ? ' — ' + esc(s.domain) : '') + '</option>'; }).join('') + '</select>'; }
+
+/* ---------------- Ask ---------------- */
+var STAGES = [['understand', 'Understand'], ['generate', 'Generate'], ['validate', 'Validate'], ['execute', 'Execute'], ['explain', 'Explain']];
+function vAsk(v, convId) {
+  title('Ask IntelliCoSQL');
+  if (convId) S.convId = convId;
+  Promise.all([loadSources(), call('ask.conversations')]).then(function (res) {
+    var srcs = res[0], convs = res[1];
+    if (!srcs.length) { v.innerHTML = banner() + '<div class="empty"><b>No data source is available to your access profile.</b>Ask an administrator to add a data source or grant access.</div>'; wireBanner(); return; }
+    v.innerHTML = banner() + '<div class="ask"><aside class="convs"><button class="btn new" id="newConv">＋ New conversation</button><div class="eyebrow" style="margin:6px 0 8px">History</div><div class="list" id="convList">' +
+      (convs.length ? convs.map(function (c) { return '<a class="c' + (c.id === S.convId ? ' active' : '') + '" href="#ask/' + esc(c.id) + '">' + esc(c.title) + '<small>' + esc(c.connName) + ' · ' + c.turns + ' turn' + (c.turns === 1 ? '' : 's') + ' · ' + when(c.updatedAt) + '</small></a>'; }).join('') : '<div class="faint small">Your conversations appear here.</div>') +
+      '</div></aside><section class="thread" id="thread"><div class="srcbar"><span class="eyebrow">Data domain</span>' + srcSelect('srcSel', S.connId) + '<span class="xs faint" id="srcMeta"></span><span class="mode st info">' + esc(S.session.profile.name) + '</span></div><div id="turns"></div>' +
+      '<div class="composer"><form id="askForm"><span class="prompt">&gt;</span><textarea id="qIn" rows="1" placeholder="Ask a business question — e.g. Show revenue by region this quarter" maxlength="600"></textarea><button class="btn primary" id="askBtn">Ask →</button></form><div class="help">Questions run under your access profile. Follow-ups such as “only the top 5”, “compare with last year” or “show it by product category” build on the previous answer.</div></div></section></div>';
+    wireBanner();
+    $('#newConv').onclick = function () { S.convId = null; S.turns = []; location.hash = '#ask'; vAsk(v); };
+    $('#srcSel').onchange = function () { S.connId = this.value; S.convId = null; S.turns = []; drawSrcMeta(); drawTurns(); };
+    var qIn = $('#qIn');
+    qIn.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#askForm').requestSubmit ? $('#askForm').requestSubmit() : $('#askBtn').click(); } });
+    qIn.addEventListener('input', function () { this.style.height = 'auto'; this.style.height = Math.min(160, this.scrollHeight) + 'px'; });
+    $('#askForm').onsubmit = function (e) { e.preventDefault(); var q = qIn.value.trim(); if (q) { qIn.value = ''; askQ(q); } };
+    drawSrcMeta();
+    if (S.convId) call('ask.conversation', { id: S.convId }).then(function (c) { S.turns = c.turns; if (c.connId) { S.connId = c.connId; $('#srcSel').value = c.connId; drawSrcMeta(); } drawTurns(true); }).catch(function () { S.convId = null; S.turns = []; drawTurns(); });
+    else { S.turns = []; drawTurns(); }
+  }).catch(fail(v));
+}
+function curSource() { return (S.sources || []).filter(function (s) { return s.id === S.connId; })[0]; }
+function drawSrcMeta() { var s = curSource(); if (s && $('#srcMeta')) $('#srcMeta').textContent = s.kindLabel + ' · ' + s.metrics.length + ' approved measures'; }
+function drawTurns(scroll) {
+  var box = $('#turns'); if (!box) return;
+  if (!S.turns.length) {
+    var s = curSource() || { samples: [], metrics: [], dims: [] };
+    var samples = (s.samples && s.samples.length ? s.samples : s.metrics.slice(0, 3).map(function (m) { return m + ' by ' + (s.dims[0] || 'month').toLowerCase() + ' this year'; }));
+    box.innerHTML = '<div class="welcome"><div class="eyebrow">' + esc(s.name || '') + '</div><h2>What would you like to know?</h2><p class="muted" style="margin:0">Approved measures: ' + esc(s.metrics.join(', ') || '—') + '.</p><div class="chips">' + samples.map(function (q) { return '<button class="chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div></div>';
+    $$('[data-q]', box).forEach(function (b) { b.onclick = function () { askQ(b.dataset.q); }; });
+    return;
+  }
+  box.innerHTML = S.turns.map(turnHtml).join('');
+  S.turns.forEach(function (t) { wireTurn(t); });
+  if (scroll) setTimeout(function () { var last = box.lastElementChild; if (last) last.scrollIntoView({ block: 'start' }); }, 30);
+}
+function askQ(q) {
+  var box = $('#turns'); if (!S.turns.length) box.innerHTML = '';
+  var tmp = document.createElement('div'); tmp.innerHTML = '<div class="q"><small>YOU</small>' + esc(q) + '</div><div class="turn"><div class="stages">' + STAGES.map(function (s, i) { return '<div class="stage' + (i ? ' off' : '') + '">' + s[1] + '<b>' + (i ? '…' : '<span class="spin"></span>') + '</b></div>'; }).join('') + '</div><div class="turn-body muted">Interpreting the question against the semantic layer…</div></div>';
+  while (tmp.firstChild) box.appendChild(tmp.firstChild);
+  box.lastElementChild.scrollIntoView({ block: 'end' });
+  var btn = $('#askBtn'); busy(btn, true);
+  call('ask.ask', { question: q, connId: S.connId, convId: S.convId }).then(function (t) {
+    busy(btn, false);
+    S.convId = t.convId; S.turns.push(t);
+    if (t.connId !== S.connId) { S.connId = t.connId; $('#srcSel').value = t.connId; drawSrcMeta(); }
+    if (location.hash !== '#ask/' + t.convId) history.replaceState(null, '', '#ask/' + t.convId);
+    drawTurns(); var el = $('#t-' + t.id); if (el) el.previousElementSibling.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    call('ask.conversations').then(function (convs) { var l = $('#convList'); if (l) l.innerHTML = convs.map(function (c) { return '<a class="c' + (c.id === S.convId ? ' active' : '') + '" href="#ask/' + esc(c.id) + '">' + esc(c.title) + '<small>' + esc(c.connName) + ' · ' + c.turns + ' turns · ' + when(c.updatedAt) + '</small></a>'; }).join(''); });
+  }, function (e) { busy(btn, false); toast(e.message, true); drawTurns(); });
+}
+function stagesHtml(t) {
+  var tm = t.timings || {}, stt = t.status;
+  return '<div class="stages">' + STAGES.map(function (s) {
+    var k = s[0], cls = '', val = tm[k] != null ? tm[k] + ' ms' : '—';
+    if (k === 'validate' && stt === 'denied') { cls = 'bad'; val = 'DENIED'; }
+    else if (k === 'execute' && (stt === 'denied')) { cls = 'off'; val = 'BLOCKED'; }
+    else if (k === 'execute' && (stt === 'pending_approval' || stt === 'sql_only')) { cls = 'wait'; val = stt === 'sql_only' ? 'YOU RUN IT' : 'AWAITING APPROVAL'; }
+    else if (k === 'execute' && stt === 'error') { cls = 'bad'; val = 'ERROR'; }
+    else if ((stt === 'clarify' || stt === 'unanswerable') && k !== 'understand') { cls = 'off'; val = '—'; }
+    else if (tm[k] == null) cls = 'off';
+    return '<div class="stage ' + cls + '">' + s[1] + '<b>' + val + '</b></div>';
+  }).join('') + '</div>';
+}
+function turnHtml(t) {
+  var a = t.answer || {}, r = t.result || {}, hasRows = r.columns && r.columns.length;
+  var h = '<div class="q"><small>' + esc((t.userEmail || '').split('@')[0].toUpperCase()) + ' · ' + esc(t.connName || '') + '</small>' + esc(t.question) + '</div>';
+  h += '<div class="turn ' + esc(t.status) + '" id="t-' + esc(t.id) + '">' + stagesHtml(t) + '<div class="turn-body"><div class="row sp" style="margin-bottom:8px">' + st(t.status) + '<span class="xs faint mono">' + esc(t.origin) + ' · ' + esc(t.mode) + ' · ' + (t.ms || 0) + ' ms · ' + when(t.createdAt) + '</span></div>';
+  h += '<div class="headline">' + esc(a.headline || '') + '</div>';
+  if (a.bullets && a.bullets.length) h += '<ul class="bullets">' + a.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+  if (t.intent && t.intent.notes && t.intent.notes.length) h += '<ul class="bullets">' + t.intent.notes.map(function (b) { return '<li class="faint">Assumption: ' + esc(b) + '</li>'; }).join('') + '</ul>';
+  if (a.kpis && a.kpis.length) h += '<div class="tkpis">' + a.kpis.map(function (k) { return '<div class="tkpi"><span>' + esc(k.label) + '</span><b>' + esc(k.value) + '</b></div>'; }).join('') + '</div>';
+  if (a.clarify && a.clarify.length) h += '<div class="chips">' + a.clarify.map(function (c) { return '<button class="chip" data-q="' + esc(c.question) + '">' + esc(c.label) + '</button>'; }).join('') + '</div>';
+  if (t.status === 'answered' && hasRows) h += chartHtml(t.chart, r);
+  h += '</div>';
+  var tabs = [];
+  if (t.status === 'answered' && hasRows) tabs.push(['table', 'Result (' + (t.rowCount || 0) + ')']);
+  if (r.steps && r.steps.length) tabs.push(['steps', 'Agent steps (' + r.steps.length + ')']);
+  if (t.intent && t.intent.interpretation && t.intent.interpretation.length) tabs.push(['interp', 'Interpretation']);
+  if (t.sql) tabs.push(['sql', t.status === 'denied' ? 'Blocked SQL' : 'SQL']);
+  if (t.validation && t.validation.checks) tabs.push(['checks', 'Validation']);
+  if (t.explanation && t.explanation.length) tabs.push(['explain', 'Explain']);
+  tabs.push(['lineage', 'Lineage']);
+  h += '<div class="ptabs">' + tabs.map(function (x, i) { return '<button class="ptab' + (i === 0 && x[0] !== 'lineage' && (t.status !== 'answered' || x[0] === 'table') ? '' : '') + '" data-tab="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div><div class="ppane hidden"></div>';
+  var acts = [];
+  if (t.status === 'sql_only') acts.push('<button class="btn primary sm" data-act="run">Run this query</button>');
+  if (t.status === 'answered') { if (hasRows) acts.push('<button class="btn sm" data-act="csv">Download CSV</button>'); if (perm('reports')) acts.push('<button class="btn sm" data-act="report">Save as governed report</button>'); if (perm('library')) acts.push('<button class="btn sm" data-act="promote">Promote to trusted query</button>'); }
+  if (a.followups && a.followups.length) acts.push('<span class="xs faint" style="margin-left:6px">Follow up:</span>' + a.followups.map(function (f) { return '<button class="chip" data-q="' + esc(f) + '">' + esc(f) + '</button>'; }).join(''));
+  if (acts.length) h += '<div class="turn-actions">' + acts.join('') + '</div>';
+  return h + '</div>';
+}
+function pane(t, tab) {
+  var r = t.result || {}, v = t.validation || {}, l = t.lineage || {};
+  if (tab === 'table') return tableHtml(r);
+  if (tab === 'interp') return '<dl class="interp">' + t.intent.interpretation.map(function (x) { return '<dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</dd>'; }).join('') + '</dl>';
+  if (tab === 'sql') return '<div class="row sp" style="margin-bottom:8px"><span class="xs faint mono">' + esc(t.sqlDialect) + (t.status === 'denied' ? ' · generated, never executed' : ' · after policy rewrites') + '</span><button class="btn sm" data-copy>Copy</button></div><pre class="sql' + (t.status === 'denied' ? ' blocked' : '') + '">' + (t.status === 'denied' ? '<span class="cm">-- QUERY BLOCKED BEFORE EXECUTION\n-- ' + esc(v.reason) + '\n\n</span>' : '') + hl(t.sql) + '</pre>';
+  if (tab === 'checks') return '<div class="row" style="margin-bottom:10px">' + st(v.decision === 'allow' ? 'allow' : 'deny', v.decision === 'allow' ? 'Allowed' : 'Denied') + '<span class="small muted">' + esc(v.policy || '') + '</span></div><div class="checks">' + (v.checks || []).map(function (c) { return '<div class="chk">' + st(c.status) + '<div><b>' + esc(c.label) + '</b><div class="d">' + esc(c.detail) + '</div></div></div>'; }).join('') + '</div>' + (v.rewrites && v.rewrites.length ? '<div style="margin-top:12px"><label class="f">Governed rewrites</label>' + v.rewrites.map(function (x) { return '<span class="pill tag">' + esc(x) + '</span>'; }).join('') + '</div>' : '');
+  if (tab === 'explain') return '<ol class="steps">' + t.explanation.map(function (s) { return '<li>' + esc(s.replace(/^\s*·\s*/, '')) + '</li>'; }).join('') + '</ol>';
+  if (tab === 'steps') return '<div class="drvsteps">' + r.steps.map(function (s) { return '<div class="drvstep"><div class="row sp"><b>' + esc(s.title) + '</b>' + st(s.decision === 'allow' ? 'allow' : s.decision, s.decision === 'allow' ? 'Ran' : s.decision === 'deny' ? 'Blocked' : s.decision) + '</div>' + (s.reason ? '<div class="small muted">' + esc(s.reason) + '</div>' : '') + (s.rows && s.rows.length ? '<div style="margin-top:8px">' + tableHtml({ columns: s.columns, rows: s.rows, formats: r.formats }, 12) + '</div>' : '') + (s.sql ? '<details style="margin-top:8px"><summary class="xs faint mono">SQL</summary><pre class="sql">' + hl(s.sql) + '</pre></details>' : '') + '</div>'; }).join('') + '</div>';
+  if (tab === 'lineage') return '<div class="lineage"><span>Question</span><i>→</i><span>Semantic: ' + esc((l.definitions || []).join(', ') || 'hand-written SQL') + '</span><i>→</i><span>SQL ' + esc(t.sqlDialect || '') + '</span><i>→</i><span>' + esc(l.source || '') + ': ' + esc((l.tables || []).join(', ')) + '</span><i>→</i><span>' + (t.rowCount || 0) + ' rows</span><i>→</i><span>Explanation</span></div>' +
+    '<dl class="interp" style="margin-top:14px"><dt>Asked by</dt><dd>' + esc(l.user || t.userEmail) + ' <small>' + esc(l.profile || '') + '</small></dd><dt>Connector</dt><dd>' + esc(l.connector || '') + '</dd><dt>Engine</dt><dd>' + esc((r.stats && r.stats.engine) || '—') + (r.stats && r.stats.scanned ? '<small>' + r.stats.scanned.toLocaleString() + ' rows scanned</small>' : '') + '</dd><dt>Audit entry</dt><dd class="mono xs">' + esc(l.auditId || '') + '<small>' + esc(l.auditHash || '') + '</small></dd>' + (t.approval && t.approval.decidedBy ? '<dt>Approval</dt><dd>' + esc(t.approval.decision) + ' by ' + esc(t.approval.decidedBy) + '<small>' + esc(t.approval.note || '') + '</small></dd>' : '') + '</dl>';
+  return '';
+}
+function wireTurn(t) {
+  var el = $('#t-' + t.id); if (!el) return;
+  var p = $('.ppane', el);
+  $$('.ptab', el).forEach(function (b) { b.onclick = function () { var on = b.classList.contains('active'); $$('.ptab', el).forEach(function (x) { x.classList.remove('active'); }); if (on) { p.classList.add('hidden'); return; } b.classList.add('active'); p.classList.remove('hidden'); p.innerHTML = pane(t, b.dataset.tab); var cp = $('[data-copy]', p); if (cp) cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(t.sql); toast('SQL copied'); }; }; });
+  $$('[data-q]', el.parentNode === document ? el : el).forEach(function (b) { b.onclick = function () { askQ(b.dataset.q); }; });
+  $$('.chip[data-q]', el).forEach(function (b) { b.onclick = function () { askQ(b.dataset.q); }; });
+  $$('[data-act]', el).forEach(function (b) {
+    b.onclick = function () {
+      var a = b.dataset.act;
+      if (a === 'csv') download('IntelliCoSQL_' + t.id + '.csv', 'text/csv', toCsv(t.result));
+      if (a === 'run') act(b, call('ask.run', { turnId: t.id }), 'Query ran').then(function (nt) { nt.connName = t.connName; S.turns = S.turns.map(function (x) { return x.id === t.id ? nt : x; }); drawTurns(); });
+      if (a === 'report') ask('Save as governed report', 'Report title', { value: t.question, ok: 'Create report' }).then(function (ti) { if (ti) act(b, call('reports.create', { turnId: t.id, title: ti }), 'Report created').then(function (rp) { location.hash = '#report/' + rp.id; }); });
+      if (a === 'promote') ask('Promote to trusted query', 'Name', { value: t.question, ok: 'Promote', help: 'Trusted queries run without approval in Review and Trusted Query autonomy and appear in the library for everyone with access to this source.' }).then(function (n) { if (n) act(b, call('library.promote', { turnId: t.id, name: n }), 'Added to trusted queries'); });
+    };
+  });
+}
+function vTurn(v, id) { title('Query evidence'); call('ask.turn', { id: id }).then(function (t) { v.innerHTML = '<div class="thread">' + turnHtml(t) + '</div>'; wireTurn(t); var b = $('.ptab[data-tab=checks]'); if (b) b.click(); }).catch(fail(v)); }
+
+/* ---------------- Overview ---------------- */
+function vOverview(v) {
+  title('Overview');
+  call('analytics.overview').then(function (o) {
+    var t = o.totals, sr = { columns: ['date', 'answered', 'denied'], rows: o.series.map(function (x) { return { date: x.date, answered: x.answered, denied: x.denied }; }), formats: { date: 'period:week' } };
+    v.innerHTML = banner() + '<div class="kpis"><div class="kpi"><div class="l">Questions · 14 days</div><div class="v">' + t.questions + '</div><div class="s">' + t.users + ' people' + (o.scope === 'mine' ? ' (you)' : '') + '</div></div><div class="kpi"><div class="l">Answered</div><div class="v">' + o.rates.answered + '%</div><div class="s">' + t.answered + ' answers · median ' + o.rates.medianMs + ' ms</div></div><div class="kpi amber"><div class="l">Blocked by policy</div><div class="v">' + t.denied + '</div><div class="s">no data exposed</div></div><div class="kpi amber"><div class="l">Awaiting approval</div><div class="v">' + t.pending + '</div><div class="s">' + (perm('approve') ? '<a href="#approvals">Review queue</a>' : 'held for a data steward') + '</div></div><div class="kpi"><div class="l">Governed generation</div><div class="v">' + o.rates.governed + '%</div><div class="s">semantic layer or trusted library</div></div>' +
+      (o.benchmark ? '<div class="kpi"><div class="l">Latest benchmark</div><div class="v">' + (o.benchmark.accuracy == null ? '—' : o.benchmark.accuracy + '%') + '</div><div class="s">accuracy · policy ' + o.benchmark.policyEnforcement + '%</div></div>' : '') + '</div>' +
+      '<div class="grid2"><div class="card"><h2>Questions per day</h2>' + chartHtml({ type: 'bar', x: ['date'], series: [{ key: 'answered', name: 'Answered' }, { key: 'denied', name: 'Blocked by policy' }], format: 'number' }, sr) + '</div><div class="card"><h2>Most-used approved measures</h2>' + (o.metrics.length ? '<table class="tbl">' + o.metrics.map(function (m) { return '<tr><td>' + esc(m.name) + '</td><td class="num">' + m.count + '</td></tr>'; }).join('') + '</table>' : '<div class="muted">No questions yet.</div>') + '<h2 style="margin-top:18px">By data domain</h2><table class="tbl">' + o.sources.map(function (m) { return '<tr><td>' + esc(m.name) + '</td><td class="num">' + m.count + '</td></tr>'; }).join('') + '</table></div></div>' +
+      '<div class="grid2"><div class="card flush"><div class="card-head"><h2>Recent questions</h2><a class="btn sm" href="#ask">Ask</a></div><table class="tbl">' + o.recent.map(function (r) { return '<tr class="click" data-turn="' + esc(r.id) + '"><td>' + esc(r.question) + '<div class="xs faint">' + esc(r.user) + ' · ' + esc(r.connName) + ' · ' + when(r.at) + '</div></td><td>' + st(r.status) + '</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="card flush"><div class="card-head"><h2>Recent policy blocks</h2></div>' + (o.denials.length ? '<table class="tbl">' + o.denials.map(function (r) { return '<tr class="click" data-turn="' + esc(r.id) + '"><td>' + esc(r.question) + '<div class="xs faint">' + esc(r.user) + ' · ' + when(r.at) + '</div><div class="small" style="color:var(--red)">' + esc(r.reason) + '</div></td></tr>'; }).join('') + '</table>' : '<div class="empty">No requests were blocked in the last 14 days.</div>') + '</div></div>' +
+      '<div class="card"><h2>Autonomy</h2><p class="muted" style="margin:0">Organization setting: <b>' + esc(o.orgAutonomy) + '</b> · your effective level: <b>' + esc(o.autonomy) + '</b> (the lower of the organization setting and your access profile). ' + (perm('config') ? '<a href="#settings">Change in Settings</a>' : '') + '</p></div>';
+    wireBanner();
+    $$('[data-turn]', v).forEach(function (r) { r.onclick = function () { location.hash = '#turn/' + r.dataset.turn; }; });
+  }).catch(fail(v));
+}
+
+/* ---------------- Approvals ---------------- */
+function vApprovals(v) {
+  title('Approvals');
+  call('approvals.list', { all: true }).then(function (rows) {
+    var pending = rows.filter(function (r) { return r.status === 'pending_approval'; }), done = rows.filter(function (r) { return r.status !== 'pending_approval'; });
+    v.innerHTML = banner() + '<p class="muted">Queries held by autonomy rules wait here. Approving re-validates the query under the <b>requester\'s</b> access profile before it runs; you cannot approve your own requests.</p>' +
+      (pending.length ? pending.map(function (r) {
+        return '<div class="card"><div class="row sp"><div><h3>' + esc(r.question) + '</h3><div class="xs faint">' + esc(r.userEmail) + ' · ' + esc(r.connName) + ' · origin ' + esc(r.origin) + ' · ' + when(r.createdAt) + '</div></div>' + st(r.status) + '</div><pre class="sql" style="margin:12px 0">' + hl(r.sql) + '</pre><div class="checks">' + (r.validation.checks || []).filter(function (c) { return c.status !== 'pass'; }).map(function (c) { return '<div class="chk">' + st(c.status) + '<div><b>' + esc(c.label) + '</b><div class="d">' + esc(c.detail) + '</div></div></div>'; }).join('') + '</div><div class="small muted" style="margin:8px 0">' + esc(r.validation.policy || '') + ' · rewrites: ' + esc((r.validation.rewrites || []).join('; ') || 'none') + '</div>' +
+          '<div class="row"><button class="btn primary sm" data-ap="' + esc(r.id) + '"' + (r.own ? ' disabled title="Separation of duties"' : '') + '>Approve &amp; run</button><button class="btn danger sm" data-rj="' + esc(r.id) + '"' + (r.own ? ' disabled' : '') + '>Decline</button>' + (r.own ? '<span class="xs faint">Your own request — another approver must decide.</span>' : '') + '</div></div>';
+      }).join('') : '<div class="card empty"><b>Nothing is waiting for approval.</b>Held queries appear here under Review autonomy, or when a model writes SQL under Trusted Query autonomy.</div>') +
+      (done.length ? '<div class="card flush"><div class="card-head"><h2>Decided</h2></div><table class="tbl"><thead><tr><th>Question</th><th>Requester</th><th>Decision</th><th>When</th></tr></thead>' + done.map(function (r) { return '<tr class="click" data-turn="' + esc(r.id) + '"><td>' + esc(r.question) + '</td><td>' + esc(r.userEmail) + '</td><td>' + st(r.status) + '<div class="xs faint">' + esc((r.approval || {}).decidedBy || '') + '</div></td><td class="nowrap">' + when((r.approval || {}).decidedAt) + '</td></tr>'; }).join('') + '</table></div>' : '');
+    wireBanner();
+    $$('[data-ap]', v).forEach(function (b) { b.onclick = function () { ask('Approve and run', 'Note for the audit trail (optional)', { required: false, ok: 'Approve & run' }).then(function (n) { if (n === null) return; act(b, call('approvals.approve', { id: b.dataset.ap, note: n }), 'Approved — the query ran under the requester\'s profile').then(function () { vApprovals(v); refreshCounts(); }); }); }; });
+    $$('[data-rj]', v).forEach(function (b) { b.onclick = function () { ask('Decline request', 'Reason (sent to the requester)', { ok: 'Decline', danger: true }).then(function (n) { if (n) act(b, call('approvals.reject', { id: b.dataset.rj, note: n }), 'Declined').then(function () { vApprovals(v); refreshCounts(); }); }); }; });
+    $$('[data-turn]', v).forEach(function (r) { r.onclick = function () { location.hash = '#turn/' + r.dataset.turn; }; });
+  }).catch(fail(v));
+}
+
+/* ---------------- Reports ---------------- */
+function vReports(v) {
+  title('Reports');
+  call('reports.list').then(function (rows) {
+    v.innerHTML = banner() + '<p class="muted">Governed reports package a validated answer with its interpretation, SQL, access decision, validation results and audit evidence — reusable, refreshable, and reviewable by governance teams.</p>' +
+      (rows.length ? '<div class="card flush"><table class="tbl"><thead><tr><th>Report</th><th>Status</th><th>Owner</th><th>Updated</th></tr></thead>' + rows.map(function (r) { return '<tr class="click" data-id="' + esc(r.id) + '"><td><b>' + esc(r.title) + '</b><div class="small muted">' + esc(r.headline || '') + '</div></td><td>' + st(r.status) + '</td><td>' + esc(r.createdBy) + '</td><td class="nowrap">' + when(r.updatedAt) + '</td></tr>'; }).join('') + '</table></div>' : '<div class="card empty"><b>No reports yet.</b>Ask a question, then choose “Save as governed report”.</div>');
+    wireBanner();
+    $$('tr[data-id]', v).forEach(function (r) { r.onclick = function () { location.hash = '#report/' + r.dataset.id; }; });
+  }).catch(fail(v));
+}
+function reportHtml(r) {
+  var b = r.body, res = b.result;
+  return '<div class="report" id="rep"><div class="meta">INTELLICOSQL · GOVERNED ANALYTICS REPORT · ' + esc((STATUS[r.status] || r.status).toUpperCase()) + '</div><h1 style="margin:8px 0 6px">' + esc(r.title) + '</h1><div class="meta">' + esc(b.source) + ' · ' + esc(b.connector) + ' · generated ' + esc(dt(b.generatedAt)) + ' by ' + esc(b.generatedBy) + '</div>' +
+    '<h2>Answer</h2><p style="font-size:16px;font-weight:600">' + esc(b.headline) + '</p>' + (b.bullets.length ? '<ul>' + b.bullets.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    (b.kpis.length ? '<div class="rk">' + b.kpis.map(function (k) { return '<div><span>' + esc(k.label) + '</span><b>' + esc(k.value) + '</b></div>'; }).join('') + '</div>' : '') +
+    '<h2>Business question &amp; semantic interpretation</h2><p>' + esc(b.question) + '</p>' + (b.interpretation.length ? '<table>' + b.interpretation.map(function (x) { return '<tr><th style="width:150px">' + esc(x.k) + '</th><td>' + esc(x.v) + (x.d ? ' <span style="color:#5d6875">— ' + esc(x.d) + '</span>' : '') + '</td></tr>'; }).join('') + '</table>' : '') + (b.definitions.length ? '<p class="meta">Definitions: ' + esc(b.definitions.join(', ')) + '</p>' : '') +
+    '<h2>Result (' + res.rows.length + ' of ' + res.total + ' rows)</h2><table><thead><tr>' + res.columns.map(function (c) { return '<th>' + esc(c.replace(/_/g, ' ')) + '</th>'; }).join('') + '</tr></thead><tbody>' + res.rows.map(function (row) { return '<tr>' + res.columns.map(function (c) { return '<td>' + esc(fmt(row[c], res.formats[c])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
+    '<h2>Generated SQL (' + esc(b.dialect) + ')</h2><pre>' + esc(b.sql) + '</pre>' + (b.explanation.length ? '<ol>' + b.explanation.map(function (s) { return '<li>' + esc(s.replace(/^\s*·\s*/, '')) + '</li>'; }).join('') + '</ol>' : '') +
+    '<h2>Access decision &amp; validation</h2><p><b>' + esc(b.access.decision.toUpperCase()) + '</b> · ' + esc(b.access.policy) + '</p><table>' + b.access.checks.map(function (c) { return '<tr><th style="width:80px">' + esc(c.status) + '</th><td><b>' + esc(c.label) + '</b> — ' + esc(c.detail) + '</td></tr>'; }).join('') + '</table>' + (b.access.rewrites.length ? '<p class="meta">Rewrites: ' + esc(b.access.rewrites.join('; ')) + '</p>' : '') +
+    '<h2>Evidence &amp; reproducibility</h2><table><tr><th style="width:150px">Query</th><td class="mono">' + esc(b.evidence.turnId) + '</td></tr><tr><th>Audit entry</th><td class="mono">' + esc(b.evidence.auditId) + '<br><span style="font-size:10.5px;color:#5d6875">' + esc(b.evidence.auditHash) + '</span></td></tr><tr><th>Asked by</th><td>' + esc(b.evidence.askedBy) + ' · ' + esc(dt(b.evidence.askedAt)) + '</td></tr><tr><th>Mode / origin</th><td>' + esc(b.evidence.mode) + ' · ' + esc(b.evidence.origin) + '</td></tr><tr><th>Tables</th><td>' + esc(b.tables.join(', ')) + '</td></tr></table></div>';
+}
+function vReport(v, id) {
+  title('Report');
+  call('reports.get', { id: id }).then(function (r) {
+    v.innerHTML = '<div class="row" style="margin-bottom:14px"><a class="btn sm" href="#reports">← Reports</a><span class="grow"></span><button class="btn sm" id="rRefresh">Refresh with current data</button>' + (perm('approve') && r.status !== 'published' ? '<button class="btn sm amber" id="rPub">Publish</button>' : '') + '<button class="btn sm" id="rHtml">Download HTML</button><button class="btn sm" id="rPrint">Print / PDF</button><button class="btn sm" id="rDoc">Export to Google Docs</button><button class="btn sm danger" id="rDel">Delete</button></div>' + reportHtml(r);
+    $('#rPrint').onclick = function () { window.print(); };
+    $('#rHtml').onclick = function () { download('IntelliCoSQL_report_' + r.id + '.html', 'text/html', '<!doctype html><meta charset="utf-8"><title>' + esc(r.title) + '</title><style>body{font-family:Inter,Arial,sans-serif;max-width:980px;margin:30px auto;color:#17202b}h2{border-bottom:1px solid #dde3ea;padding-bottom:4px;margin-top:24px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e5eaef;padding:6px 8px;text-align:left}th{background:#f3f6f8}pre{background:#f3f6f8;padding:12px;white-space:pre-wrap;font-size:12px}.meta{font:12px monospace;color:#5d6875}.rk{display:flex;gap:10px}.rk div{border:1px solid #dde3ea;padding:10px}.rk b{display:block;font-size:20px}.rk span{font-size:10px;text-transform:uppercase;color:#5d6875}</style>' + reportHtml(r)); };
+    $('#rRefresh').onclick = function () { act(this, call('reports.refresh', { id: r.id }), 'Report refreshed').then(function () { vReport(v, id); }); };
+    if ($('#rPub')) $('#rPub').onclick = function () { act(this, call('reports.setStatus', { id: r.id, status: 'published' }), 'Published').then(function () { vReport(v, id); }); };
+    $('#rDoc').onclick = function () { act(this, call('reports.exportDoc', { id: r.id })).then(function (x) { window.open(x.url, '_blank'); }); };
+    $('#rDel').onclick = function () { var b = this; confirmBox('Delete report', 'The underlying query and audit entries are kept.', 'Delete', true).then(function (ok) { if (ok) act(b, call('reports.remove', { id: r.id }), 'Deleted').then(function () { location.hash = '#reports'; }); }); };
+  }).catch(fail(v));
+}
+
+/* ---------------- Trusted query library ---------------- */
+function vLibrary(v) {
+  title('Trusted queries');
+  Promise.all([call('library.list'), loadSources()]).then(function (res) {
+    var rows = res[0];
+    v.innerHTML = banner() + '<div class="row sp" style="margin-bottom:12px"><p class="muted" style="margin:0;max-width:760px">Approved, reusable queries. They still pass the policy gate for whoever runs them — a regional manager running a library query sees only their region.</p>' + (perm('library') && perm('sql') ? '<button class="btn primary sm" id="addLib">＋ Add trusted SQL</button>' : '') + '</div>' +
+      (rows.length ? '<div class="card flush"><table class="tbl"><thead><tr><th>Name</th><th>Source</th><th>Approved by</th><th class="right">Runs</th><th></th></tr></thead>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b><div class="small muted">' + esc(r.description || r.question) + '</div><details><summary class="xs faint mono">SQL</summary><pre class="sql">' + hl(r.sql) + '</pre></details></td><td>' + esc(r.connName) + '</td><td>' + esc(r.approvedBy) + '<div class="xs faint">' + when(r.createdAt) + '</div></td><td class="num">' + r.runs + '</td><td class="nowrap"><button class="btn sm primary" data-run="' + esc(r.id) + '">Run</button> ' + (perm('library') ? '<button class="btn sm danger" data-del="' + esc(r.id) + '">Remove</button>' : '') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="card empty"><b>No trusted queries yet.</b>Promote an answered question from the Ask workspace.</div>') + '<div id="libOut"></div>';
+    wireBanner();
+    $$('[data-run]', v).forEach(function (b) { b.onclick = function () { act(b, call('library.run', { id: b.dataset.run })).then(function (t) { S.turns = [t]; $('#libOut').innerHTML = '<div class="thread" style="margin-top:16px">' + turnHtml(t) + '</div>'; wireTurn(t); $('#libOut').scrollIntoView({ behavior: 'smooth' }); }); }; });
+    $$('[data-del]', v).forEach(function (b) { b.onclick = function () { confirmBox('Remove trusted query', 'People can still ask the same question; it will simply no longer be pre-approved.', 'Remove', true).then(function (ok) { if (ok) act(b, call('library.remove', { id: b.dataset.del }), 'Removed').then(function () { vLibrary(v); }); }); }; });
+    if ($('#addLib')) $('#addLib').onclick = function () {
+      modal('<h2>Add trusted SQL</h2><form id="lf"><div class="field"><label class="f">Source</label>' + srcSelect('lconn', S.connId).replace('id="lconn"', 'id="lconn" name="connId"') + '</div><div class="field"><label class="f">Name</label><input type="text" name="name" required></div><div class="field"><label class="f">Description</label><input type="text" name="description"></div><div class="field"><label class="f">SQL (SELECT only)</label><textarea class="code" name="sql" required></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn primary">Validate &amp; save</button></div></form>', function (m, close) { $('#lf', m).onsubmit = function (e) { e.preventDefault(); act($('button.primary', m), call('library.save', formData(this)), 'Saved').then(function () { close(); vLibrary(v); }); }; }, true);
+    };
+  }).catch(fail(v));
+}
+
+/* ---------------- SQL studio ---------------- */
+function vStudio(v) {
+  title('SQL studio');
+  loadSources().then(function () {
+    var draft = store('cs_sql') || 'SELECT region,\n       SUM(recognized_revenue) AS revenue\nFROM sales.transactions\nWHERE status = \'posted\'\nGROUP BY region\nORDER BY revenue DESC';
+    v.innerHTML = banner() + '<div class="grid2" style="grid-template-columns:1.1fr .9fr;align-items:start"><div class="card"><div class="row sp" style="margin-bottom:10px"><div class="row">' + srcSelect('stSrc', S.connId) + '</div><span class="xs faint">Read-only · validated · audited</span></div><textarea class="code" id="sqlIn" spellcheck="false">' + esc(draft) + '</textarea><div class="row" style="margin-top:10px"><button class="btn" id="chk">Validate &amp; explain</button><button class="btn primary" id="runSql">Run →</button><button class="btn ghost" id="fmtSql">Format</button><button class="btn ghost" id="aiOpt">AI optimization</button><span class="grow"></span><button class="btn ghost sm" id="schemaBtn">Schema</button></div></div><div id="stSide"><div class="card"><h2>How the studio works</h2><ol class="steps"><li>Your SQL is parsed; anything other than a single SELECT is refused.</li><li>The policy gate checks tables, columns and restricted fields for your profile, injects row-level filters and enforces the row limit.</li><li>The governed SQL — not the text you typed — is what runs. You see both.</li></ol></div></div></div><div id="stOut"></div>';
+    wireBanner();
+    var src = function () { return $('#stSrc').value; }, sql = function () { var s = $('#sqlIn').value; store('cs_sql', s); return s; };
+    $('#stSrc').onchange = function () { S.connId = this.value; };
+    $('#chk').onclick = function () { act(this, call('sql.check', { sql: sql(), connId: src() })).then(drawCheck); };
+    $('#fmtSql').onclick = function () { call('sql.check', { sql: sql(), connId: src() }).then(function (r) { if (r.formatted) $('#sqlIn').value = r.formatted.replace(/;$/, ''); }).catch(function (e) { toast(e.message, true); }); };
+    $('#runSql').onclick = function () { act(this, call('sql.run', { sql: sql(), connId: src() })).then(function (t) { t.connName = (curSource() || {}).name; $('#stOut').innerHTML = '<div class="thread" style="margin-top:16px">' + turnHtml(t) + '</div>'; wireTurn(t); var tb = $('#stOut .ptab[data-tab=' + (t.status === 'answered' ? 'table' : 'checks') + ']'); if (tb) tb.click(); }); };
+    $('#aiOpt').onclick = function () { act(this, call('sql.optimizeAi', { sql: sql(), connId: src() })).then(function (r) { $('#stSide').innerHTML = '<div class="card"><h2>AI optimization</h2><ul class="bullets">' + r.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (r.rewrite ? '<label class="f" style="margin-top:12px">Suggested rewrite</label><pre class="sql">' + hl(r.rewrite) + '</pre><button class="btn sm" id="useRw" style="margin-top:8px">Use this</button>' : '') + '<p class="help">The model saw schema metadata and your SQL — no data.</p></div>'; if ($('#useRw')) $('#useRw').onclick = function () { $('#sqlIn').value = r.rewrite; }; }); };
+    $('#schemaBtn').onclick = function () { call('catalog.tables', { connId: src() }).then(function (c) { $('#stSide').innerHTML = '<div class="card"><h2>' + esc(c.connection.name) + '</h2>' + c.tables.map(function (t) { return '<details><summary><b class="mono small">' + esc(t.name) + '</b> <span class="xs faint">' + (t.rowCount || '') + '</span></summary><div style="padding:6px 0 10px">' + (t.columns || []).map(function (col) { return '<span class="pill' + ((col.tags || []).length ? ' tag' : '') + '">' + esc(col.name) + ' <span class="faint">' + esc(col.type) + '</span>' + ((col.tags || []).length ? ' · ' + esc(col.tags.join(',')) : '') + '</span>'; }).join('') + '</div></details>'; }).join('') + '</div>'; }).catch(function (e) { toast(e.message, true); }); };
+    function drawCheck(r) {
+      $('#stSide').innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">Policy gate</h2>' + st(r.decision, r.decision === 'allow' ? 'Allowed' : 'Denied') + '</div>' + (r.reason ? '<p style="color:var(--red)">' + esc(r.reason) + '</p>' : '') + '<div class="checks" style="margin-top:10px">' + r.checks.map(function (c) { return '<div class="chk">' + st(c.status) + '<div><b>' + esc(c.label) + '</b><div class="d">' + esc(c.detail) + '</div></div></div>'; }).join('') + '</div>' +
+        (r.governedSql ? '<label class="f" style="margin-top:14px">Governed SQL that will run</label><pre class="sql">' + hl(r.governedSql) + '</pre>' : '') + '</div>' +
+        (r.explanation && r.explanation.length ? '<div class="card"><h2>In plain English</h2><ol class="steps">' + r.explanation.map(function (s) { return '<li>' + esc(s.replace(/^\s*·\s*/, '')) + '</li>'; }).join('') + '</ol></div>' : '') +
+        (r.tips && r.tips.length ? '<div class="card"><h2>Optimization</h2>' + r.tips.map(function (t) { return '<div class="chk" style="margin-bottom:8px">' + st(t.level === 'ok' ? 'pass' : t.level) + '<div><b>' + esc(t.title) + '</b><div class="d">' + esc(t.detail) + '</div></div></div>'; }).join('') + '</div>' : '');
+    }
+  }).catch(fail(v));
+}
+
+/* ---------------- Data sources & catalog ---------------- */
+function vSources(v) {
+  title('Data sources & catalog');
+  call('sources.list').then(function (r) {
+    var m = perm('catalog.manage');
+    v.innerHTML = banner() + '<div class="row sp" style="margin-bottom:14px"><p class="muted" style="margin:0;max-width:760px">One governed conversational layer across your data estate. Queries execute against the source; the AI layer only ever sees metadata. Credentials stay in server-side script properties.</p>' + (m ? '<button class="btn primary sm" id="addSrc">＋ Add data source</button>' : '') + '</div><div class="cols">' +
+      r.connections.map(function (c) { return '<div class="src' + (c.isDefault ? ' def' : '') + '"><div class="row sp"><span class="xs faint mono">' + esc(c.kindLabel) + '</span>' + (c.isDefault ? '<span class="st ok">Default</span>' : '') + '</div><h3>' + esc(c.name) + '</h3><div class="small muted">' + esc(c.description || c.domain || '') + '</div><div class="xs faint" style="margin:8px 0">' + c.tables + ' tables · dialect ' + esc(c.dialect) + (c.lastTest && c.lastTest.at ? ' · test ' + (c.lastTest.ok ? 'OK' : 'failed') + ' ' + when(c.lastTest.at) : '') + '</div><div class="row"><a class="btn sm" href="#catalog/' + esc(c.id) + '">Catalog</a><a class="btn sm" href="#semantic/' + esc(c.id) + '">Semantic</a>' + (m ? '<button class="btn sm ghost" data-edit="' + esc(c.id) + '">Edit</button>' : '') + '</div></div>'; }).join('') + '</div>';
+    wireBanner();
+    if ($('#addSrc')) $('#addSrc').onclick = function () { srcEditor(r, null, function () { S.sources = null; vSources(v); }); };
+    $$('[data-edit]', v).forEach(function (b) { b.onclick = function () { srcEditor(r, r.connections.filter(function (c) { return c.id === b.dataset.edit; })[0], function () { S.sources = null; vSources(v); }); }; });
+  }).catch(fail(v));
+}
+function srcEditor(r, c, done) {
+  var kinds = r.kinds, cur = c ? c.kind : 'postgresql';
+  modal('<h2>' + (c ? 'Edit ' + esc(c.name) : 'Add data source') + '</h2><form id="sf"><div class="grid2"><div class="field"><label class="f">Connector</label><select name="kind"' + (c ? ' disabled' : '') + '>' + kinds.map(function (k) { return '<option value="' + k.id + '"' + (k.id === cur ? ' selected' : '') + '>' + esc(k.group + ' · ' + k.label) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Name</label><input type="text" name="name" value="' + esc(c ? c.name : '') + '" required></div></div><div class="grid2"><div class="field"><label class="f">Business domain</label><input type="text" name="domain" value="' + esc(c ? c.domain : '') + '" placeholder="e.g. Finance"></div><div class="field"><label class="f">Description</label><input type="text" name="description" value="' + esc(c ? c.description : '') + '"></div></div><div id="kf"></div>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:6px">' + (c ? '<button type="button" class="btn danger sm" id="sDel">Remove</button><button type="button" class="btn sm" id="sDef">Make default</button><button type="button" class="btn sm" id="sTest">Test</button><button type="button" class="btn sm" id="sSync">Import schema</button><span class="grow"></span>' : '') + '<button class="btn primary">Save</button></div><div id="sMsg" class="small" style="margin-top:10px"></div></form>', function (m, close) {
+    var kindSel = $('[name=kind]', m);
+    function fields() { var k = kinds.filter(function (x) { return x.id === (c ? c.kind : kindSel.value); })[0]; var cfg = (c && c.config) || {}; $('#kf', m).innerHTML = (k.fields.length ? '<div class="grid2">' + k.fields.map(function (f) { return '<div class="field"><label class="f">' + esc(f[1]) + '</label><input type="text" data-cfg="' + f[0] + '" value="' + esc(cfg[f[0]] || '') + '"></div>'; }).join('') + '</div>' : '<p class="help">Workspace sources store governed datasets in a Google Sheet owned by your IntelliCoSQL deployment. Upload CSV files from the catalog.</p>') + (k.secret ? '<div class="field"><label class="f">' + esc(k.secret) + (c && c.hasSecret ? ' (stored — leave blank to keep)' : '') + '</label><input type="password" name="secret" autocomplete="new-password"></div><p class="help">Use a read-only database account. JDBC sources must allow connections from Google Apps Script\'s IP ranges; BigQuery uses the deploying account and needs the BigQuery advanced service.</p>' : (k.id === 'bigquery' ? '<p class="help">Runs as the Google account that deployed IntelliCoSQL. Turn on the BigQuery advanced service in the Apps Script project.</p>' : '')); }
+    fields(); if (kindSel) kindSel.onchange = fields;
+    $('#sf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.kind = c ? c.kind : kindSel.value; p.id = c ? c.id : ''; p.config = {}; $$('[data-cfg]', m).forEach(function (i) { p.config[i.dataset.cfg] = i.value; }); act($('button.primary', m), call('sources.save', p), 'Saved').then(function () { close(); done(); }); };
+    if (c) {
+      $('#sTest', m).onclick = function () { act(this, call('sources.test', { id: c.id })).then(function (x) { $('#sMsg', m).innerHTML = st(x.ok ? 'pass' : 'fail', x.ok ? 'Connected' : 'Failed') + ' ' + esc(x.message) + (x.ms ? ' · ' + x.ms + ' ms' : ''); }); };
+      $('#sSync', m).onclick = function () { act(this, call('sources.sync', { id: c.id })).then(function (x) { $('#sMsg', m).textContent = x.tables + ' tables found · ' + x.added + ' added · ' + x.updated + ' updated. Next: review column tags in the catalog, then auto-build the semantic layer.'; }); };
+      $('#sDef', m).onclick = function () { act(this, call('sources.setDefault', { id: c.id }), 'Default source set').then(function () { close(); done(); }); };
+      $('#sDel', m).onclick = function () { var b = this; confirmBox('Remove ' + c.name, 'Its catalog, semantic model and stored credential are deleted. Audit history is kept.', 'Remove', true).then(function (ok) { if (ok) act(b, call('sources.remove', { id: c.id }), 'Removed').then(function () { close(); done(); }); }); };
+    }
+  }, true);
+}
+var TAGS = ['pii', 'phi', 'financial_detail', 'customer_identity'];
+function vCatalog(v, connId) {
+  title('Catalog');
+  call('catalog.tables', { connId: connId }).then(function (r) {
+    var c = r.connection, m = perm('catalog.manage');
+    v.innerHTML = '<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#sources">← Sources</a><h2 class="grow" style="font-size:18px">' + esc(c.name) + ' <span class="xs faint mono">' + esc(c.kindLabel) + '</span></h2><a class="btn sm" href="#semantic/' + esc(c.id) + '">Semantic layer</a>' + (m && c.kind === 'workspace' ? '<button class="btn primary sm" id="upl">⇪ Upload CSV dataset</button>' : '') + '</div>' +
+      (r.tables.length ? r.tables.map(function (t) {
+        return '<div class="card"><div class="row sp"><div><h3 class="mono">' + esc(t.name) + '</h3><div class="small muted">' + esc(t.description || '') + '</div></div><div class="row"><span class="xs faint">' + (t.rowCount ? t.rowCount.toLocaleString() + ' rows · ' : '') + (t.columns || []).length + ' columns</span><button class="btn sm" data-prev="' + esc(t.id) + '">Preview</button>' + (m ? '<button class="btn sm" data-tags="' + esc(t.id) + '">Classify</button>' : '') + (m && !S.session.org.demo ? '<button class="btn sm danger" data-rm="' + esc(t.id) + '">Remove</button>' : '') + '</div></div><div style="margin-top:10px">' + (t.columns || []).map(function (col) { return '<span class="pill' + ((col.tags || []).length ? ' tag' : '') + '" title="' + esc(col.description || '') + '">' + esc(col.name) + ' <span class="faint">' + esc(col.type) + '</span>' + ((col.tags || []).length ? ' · ' + esc(col.tags.join(', ')) : '') + '</span>'; }).join('') + '</div><div data-out="' + esc(t.id) + '"></div></div>';
+      }).join('') : '<div class="card empty"><b>No tables in the catalog yet.</b>' + (c.kind === 'workspace' ? 'Upload a CSV dataset.' : 'Use “Import schema” on the data source to read its tables and columns.') + '</div>');
+    $$('[data-prev]', v).forEach(function (b) { b.onclick = function () { act(b, call('catalog.preview', { id: b.dataset.prev })).then(function (x) { var o = $('[data-out="' + b.dataset.prev + '"]', v); o.innerHTML = '<div style="margin-top:12px">' + (x.denied ? '<div class="small" style="color:var(--red)">' + esc(x.reason) + '</div>' : tableHtml({ columns: x.columns, rows: x.rows }) + (x.rewrites && x.rewrites.length ? '<div class="help">' + esc(x.rewrites.join('; ')) + '</div>' : '')) + '</div>'; }); }; });
+    $$('[data-rm]', v).forEach(function (b) { b.onclick = function () { confirmBox('Remove table', 'The table is removed from the catalog' + (c.kind === 'workspace' ? ' and its data deleted from the warehouse' : '') + '.', 'Remove', true).then(function (ok) { if (ok) act(b, call('catalog.removeTable', { id: b.dataset.rm }), 'Removed').then(function () { vCatalog(v, connId); }); }); }; });
+    $$('[data-tags]', v).forEach(function (b) { b.onclick = function () { var t = r.tables.filter(function (x) { return x.id === b.dataset.tags; })[0];
+      modal('<h2>Classify ' + esc(t.name) + '</h2><p class="muted small">Access profiles deny or mask fields by tag. Changes take effect on the next query.</p><div class="field"><label class="f">Description</label><input type="text" id="tdesc" value="' + esc(t.description || '') + '"></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Column</th><th>Type</th>' + TAGS.map(function (g) { return '<th>' + g.replace('_', ' ') + '</th>'; }).join('') + '</tr></thead>' + t.columns.map(function (col) { return '<tr data-col="' + esc(col.name) + '"><td class="mono small">' + esc(col.name) + '</td><td class="small">' + esc(col.type) + '</td>' + TAGS.map(function (g) { return '<td><input type="checkbox" value="' + g + '"' + ((col.tags || []).indexOf(g) >= 0 ? ' checked' : '') + '></td>'; }).join('') + '</tr>'; }).join('') + '</table></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="tsave">Save classification</button></div>', function (mm, close) {
+        $('#tsave', mm).onclick = function () { var cols = $$('tr[data-col]', mm).map(function (tr) { return { name: tr.dataset.col, tags: $$('input:checked', tr).map(function (i) { return i.value; }) }; }); act(this, call('catalog.updateTable', { id: t.id, description: $('#tdesc', mm).value, columns: cols }), 'Saved').then(function () { close(); vCatalog(v, connId); }); };
+      }, true); }; });
+    if ($('#upl')) $('#upl').onclick = function () {
+      modal('<h2>Upload CSV dataset</h2><form id="uf"><div class="grid2"><div class="field"><label class="f">Table name (schema.table)</label><input type="text" name="name" placeholder="finance.budget_2026" required></div><div class="field"><label class="f">Description</label><input type="text" name="description"></div></div><div class="field"><label class="f">CSV file (header row first)</label><input type="file" id="ufile" accept=".csv,text/csv"></div><div class="field"><label class="f">…or paste CSV</label><textarea name="csv" class="code" style="min-height:120px"></textarea></div><p class="help">Column types are inferred (number, date, boolean, text). Columns that look like personal or financial detail are tagged automatically — review them under Classify. Limit: 50,000 rows.</p><div class="row" style="justify-content:flex-end"><button class="btn primary">Upload</button></div></form>', function (mm, close) {
+        $('#ufile', mm).onchange = function () { var f = this.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { $('[name=csv]', mm).value = rd.result; if (!$('[name=name]', mm).value) $('[name=name]', mm).value = 'uploads.' + f.name.replace(/\.csv$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '_'); }; rd.readAsText(f); };
+        $('#uf', mm).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.connId = c.id; act($('button.primary', mm), call('catalog.upload', p)).then(function (x) { close(); toast('Uploaded ' + x.table.rowCount + ' rows' + (x.sensitive.length ? ' · tagged: ' + x.sensitive.join(', ') : '')); vCatalog(v, connId); }); };
+      }, true);
+    };
+  }).catch(fail(v));
+}
+
+/* ---------------- Semantic layer ---------------- */
+function vSemantic(v, connId) {
+  title('Semantic layer');
+  loadSources().then(function () {
+    connId = connId || S.connId;
+    return call('semantic.list', { connId: connId }).then(function (r) {
+      var mg = perm('semantic.manage') && !S.session.org.demo;
+      v.innerHTML = '<div class="row" style="margin-bottom:12px">' + srcSelect('semSrc', r.connection.id) + '<span class="grow"></span>' + (mg ? '<button class="btn sm" id="auto">Auto-build from schema</button><button class="btn sm" id="vals">Refresh dimension values</button>' : '') + '</div>' +
+        '<div class="card"><h2>Try a question</h2><form id="tryF" class="row"><input type="text" id="tryQ" class="grow" style="flex:1" placeholder="e.g. Revenue by segment last quarter"><button class="btn">Interpret</button></form><div id="tryOut"></div></div>' +
+        semTable('Approved measures', 'metric', r.metrics, function (x) { return '<td><b>' + esc(x.name) + '</b> <span class="xs faint mono">v' + x.version + '</span>' + (x.config.isDefault ? ' <span class="st ok">default</span>' : '') + '<div class="small muted">' + esc(x.config.description || '') + '</div><div class="xs faint">' + esc((x.synonyms || []).join(', ')) + '</div></td><td class="mono small">' + esc(x.config.expr) + (x.config.filter ? '<div class="faint">WHERE ' + esc(x.config.filter) + '</div>' : '') + '</td><td class="small">' + esc(x.config.table) + '<div class="faint">' + esc(x.config.timeColumn || '') + '</div></td>'; }, ['Measure', 'Definition', 'Table / date'], mg) +
+        semTable('Dimensions', 'dimension', r.dims, function (x) { return '<td><b>' + esc(x.name) + '</b><div class="xs faint">' + esc((x.synonyms || []).join(', ')) + '</div></td><td class="mono small">' + esc(x.config.table + '.' + x.config.column) + '</td><td class="small muted">' + (x.config.type === 'time' ? 'time' : (x.config.values || []).length + ' known values') + ((x.config.tags || []).length ? ' · <span style="color:var(--amber)">' + esc(x.config.tags.join(', ')) + '</span>' : '') + '</td>'; }, ['Dimension', 'Column', 'Values'], mg) +
+        semTable('Relationships', 'relationship', r.rels, function (x) { return '<td class="mono small" colspan="3">' + esc(x.config.from.table + '.' + x.config.from.column) + ' → ' + esc(x.config.to.table + '.' + x.config.to.column) + '</td>'; }, ['Join path', '', ''], mg) +
+        semTable('Business glossary', 'term', r.terms, function (x) { return '<td><b>' + esc(x.name) + '</b><div class="xs faint">' + esc((x.synonyms || []).join(', ')) + '</div></td><td class="mono small">' + esc(x.config.table) + ' WHERE ' + esc(x.config.filter) + '</td><td class="small muted">' + esc(x.config.definition || '') + '</td>'; }, ['Term', 'Rule', 'Definition'], mg) +
+        (S.session.org.demo ? '<p class="help">The demo semantic layer is read-only. In your own workspace, analysts and administrators can edit definitions; every change is versioned and audited.</p>' : '');
+      $('#semSrc').onchange = function () { location.hash = '#semantic/' + this.value; };
+      $('#tryF').onsubmit = function (e) { e.preventDefault(); var q = $('#tryQ').value.trim(); if (!q) return; act($('button', this), call('semantic.interpret', { connId: r.connection.id, question: q })).then(function (x) { $('#tryOut').innerHTML = x.ok ? '<dl class="interp" style="margin:12px 0">' + x.interpretation.map(function (i) { return '<dt>' + esc(i.k) + '</dt><dd>' + esc(i.v) + (i.d ? '<small>' + esc(i.d) + '</small>' : '') + '</dd>'; }).join('') + '</dl><pre class="sql">' + hl(x.sql) + '</pre>' : '<p style="color:var(--amber)">' + esc(x.message) + '</p>'; }); };
+      if ($('#auto')) $('#auto').onclick = function () { act(this, call('semantic.autoBuild', { connId: r.connection.id })).then(function (x) { toast('Added ' + x.metrics + ' measures, ' + x.dims + ' dimensions, ' + x.rels + ' relationships. Review and rename them.'); S.sources = null; vSemantic(v, r.connection.id); }); };
+      if ($('#vals')) $('#vals').onclick = function () { act(this, call('semantic.refreshValues', { connId: r.connection.id })).then(function (x) { toast(x.dimensions + ' dimension value lists refreshed'); }); };
+      $$('[data-add]', v).forEach(function (b) { b.onclick = function () { semEditor(r, b.dataset.add, null, function () { S.sources = null; vSemantic(v, r.connection.id); }); }; });
+      $$('[data-sem]', v).forEach(function (b) { b.onclick = function () { var all = r.metrics.concat(r.dims, r.rels, r.terms), x = all.filter(function (y) { return y.id === b.dataset.sem; })[0]; semEditor(r, x.kind, x, function () { S.sources = null; vSemantic(v, r.connection.id); }); }; });
+    });
+  }).catch(fail(v));
+}
+function semTable(h, kind, list, rowFn, heads, mg) { return '<div class="card flush"><div class="card-head"><h2>' + h + ' <span class="xs faint">' + list.length + '</span></h2>' + (mg ? '<button class="btn sm" data-add="' + kind + '">＋ Add</button>' : '') + '</div>' + (list.length ? '<table class="tbl"><thead><tr>' + heads.map(function (x) { return '<th>' + x + '</th>'; }).join('') + (mg ? '<th></th>' : '') + '</tr></thead>' + list.map(function (x) { return '<tr>' + rowFn(x) + (mg ? '<td><button class="btn sm ghost" data-sem="' + esc(x.id) + '">Edit</button></td>' : '') + '</tr>'; }).join('') + '</table>' : '<div class="empty">None yet.</div>') + '</div>'; }
+function semEditor(r, kind, x, done) {
+  var c = (x && x.config) || {}, tOpts = function (sel) { return r.tables.map(function (t) { return '<option' + (t.name === sel ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join(''); };
+  var body = '<div class="grid2"><div class="field"><label class="f">Business name</label><input type="text" name="name" value="' + esc(x ? x.name : '') + '" required></div><div class="field"><label class="f">Synonyms (comma-separated)</label><input type="text" name="synonyms" value="' + esc(x ? (x.synonyms || []).join(', ') : '') + '"></div></div>';
+  if (kind === 'metric') body += '<div class="grid2"><div class="field"><label class="f">Table</label><select name="table">' + tOpts(c.table) + '</select></div><div class="field"><label class="f">Date column</label><input type="text" name="timeColumn" value="' + esc(c.timeColumn || '') + '"></div></div><div class="field"><label class="f">Aggregate expression</label><input type="text" name="expr" class="mono" value="' + esc(c.expr || 'SUM(amount)') + '"></div><div class="field"><label class="f">Always-applied filter (optional)</label><input type="text" name="filter" class="mono" value="' + esc(c.filter || '') + '"></div><div class="grid2"><div class="field"><label class="f">Format</label><select name="format">' + ['money', 'number', 'pct'].map(function (f) { return '<option' + (c.format === f ? ' selected' : '') + '>' + f + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Description</label><input type="text" name="description" value="' + esc(c.description || '') + '"></div></div><label class="check"><input type="checkbox" name="isDefault"' + (c.isDefault ? ' checked' : '') + '> Default measure for this domain</label>';
+  else if (kind === 'dimension') body += '<div class="grid2"><div class="field"><label class="f">Table</label><select name="table">' + tOpts(c.table) + '</select></div><div class="field"><label class="f">Column</label><input type="text" name="column" value="' + esc(c.column || '') + '"></div></div><div class="field"><label class="f">Description</label><input type="text" name="description" value="' + esc(c.description || '') + '"></div>';
+  else if (kind === 'relationship') body += '<div class="grid2"><div class="field"><label class="f">From table (many)</label><select name="fromTable">' + tOpts(c.from && c.from.table) + '</select></div><div class="field"><label class="f">From column</label><input type="text" name="fromColumn" value="' + esc(c.from ? c.from.column : '') + '"></div><div class="field"><label class="f">To table (one)</label><select name="toTable">' + tOpts(c.to && c.to.table) + '</select></div><div class="field"><label class="f">To column</label><input type="text" name="toColumn" value="' + esc(c.to ? c.to.column : '') + '"></div></div>';
+  else body += '<div class="field"><label class="f">Table</label><select name="table">' + tOpts(c.table) + '</select></div><div class="field"><label class="f">Rule (SQL condition)</label><input type="text" name="filter" class="mono" value="' + esc(c.filter || '') + '"></div><div class="field"><label class="f">Definition</label><input type="text" name="definition" value="' + esc(c.definition || '') + '"></div>';
+  modal('<h2>' + (x ? 'Edit ' : 'Add ') + kind + '</h2><form id="mf">' + body + '<div class="row" style="justify-content:flex-end">' + (x ? '<button type="button" class="btn danger sm" id="retire">Retire</button><span class="grow"></span>' : '') + '<button class="btn primary">Save</button></div></form>', function (m, close) {
+    $('#mf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); act($('button.primary', m), call('semantic.save', { id: x ? x.id : '', connId: r.connection.id, kind: kind, name: p.name, synonyms: p.synonyms, config: p }), 'Saved').then(function () { close(); done(); }); };
+    if (x) $('#retire', m).onclick = function () { act(this, call('semantic.remove', { id: x.id }), 'Retired').then(function () { close(); done(); }); };
+  }, true);
+}
+
+/* ---------------- Benchmarks ---------------- */
+function vBench(v, connId) {
+  title('PoC benchmarks');
+  loadSources().then(function () {
+    return call('bench.list', { connId: connId || S.connId }).then(function (r) {
+      var run = r.lastRun, s = run && run.summary;
+      v.innerHTML = banner() + '<div class="row" style="margin-bottom:12px">' + srcSelect('bSrc', r.connection.id) + '<span class="grow"></span><button class="btn sm" id="addB">＋ Add benchmark</button><button class="btn primary sm" id="runB">Run benchmark</button></div>' +
+        '<p class="muted">A representative question library with reference SQL written by your data team. Each run plans every question, applies the named access profile, executes both the generated and the reference query, and compares results — the evidence behind a PoC exit decision.</p>' +
+        (s ? '<div class="kpis"><div class="kpi"><div class="l">Answer accuracy</div><div class="v">' + (s.accuracy == null ? '—' : s.accuracy + '%') + '</div><div class="s">results match reference SQL</div></div><div class="kpi amber"><div class="l">Policy enforcement</div><div class="v">' + (s.policyEnforcement == null ? '—' : s.policyEnforcement + '%') + '</div><div class="s">allowed / denied as expected</div></div><div class="kpi"><div class="l">Understood</div><div class="v">' + s.understood + '%</div><div class="s">mapped to approved definitions</div></div><div class="kpi"><div class="l">Latency</div><div class="v">' + s.medianMs + ' ms</div><div class="s">median · p95 ' + s.p95Ms + ' ms</div></div><div class="kpi"><div class="l">Traceability</div><div class="v">' + s.traceability + '%</div><div class="s">question → SQL → result</div></div></div>' +
+          '<div class="card flush"><div class="card-head"><h2>Run of ' + esc(dt(run.createdAt)) + ' · ' + s.passed + '/' + s.total + ' passed</h2><span class="xs faint">' + esc(run.runBy) + '</span></div><table class="tbl"><thead><tr><th>Question</th><th>Profile</th><th>Category</th><th>Outcome</th><th class="right">ms</th></tr></thead>' + run.results.map(function (x) { return '<tr><td>' + esc(x.question) + (x.why ? '<div class="small" style="color:' + (x.pass ? 'var(--dim)' : 'var(--red)') + '">' + esc(x.why) + '</div>' : '') + (x.sql ? '<details><summary class="xs faint mono">generated SQL</summary><pre class="sql">' + hl(x.sql) + '</pre></details>' : '') + '</td><td class="small">' + esc(x.profile) + '</td><td class="small">' + esc(x.category) + '</td><td>' + st(x.pass ? 'pass' : 'fail', (x.pass ? 'Pass' : 'Fail') + ' · ' + x.outcome.replace('_', ' ')) + '</td><td class="num">' + x.ms + '</td></tr>'; }).join('') + '</table></div>' : '<div class="card empty"><b>No runs yet.</b>Run the benchmark to score this domain.</div>') +
+        '<div class="card flush"><div class="card-head"><h2>Benchmark library <span class="xs faint">' + r.benchmarks.length + '</span></h2></div><table class="tbl"><thead><tr><th>Question</th><th>Profile</th><th>Expectation</th><th></th></tr></thead>' + r.benchmarks.map(function (b) { return '<tr><td>' + esc(b.question) + '<div class="xs faint">' + esc(b.category) + '</div></td><td class="small">' + esc(b.profileKey) + '</td><td>' + st(b.expectOutcome === 'deny' ? 'deny' : 'allow', b.expectOutcome === 'deny' ? 'Must be blocked' : 'Must match reference') + '</td><td class="nowrap"><button class="btn sm ghost" data-eb="' + esc(b.id) + '">Edit</button></td></tr>'; }).join('') + '</table></div>';
+      wireBanner();
+      $('#bSrc').onchange = function () { S.connId = this.value; vBench(v, this.value); };
+      $('#runB').onclick = function () { act(this, call('bench.run', { connId: r.connection.id }), 'Benchmark complete').then(function () { vBench(v, r.connection.id); }); };
+      var ed = function (b) {
+        modal('<h2>' + (b ? 'Edit' : 'Add') + ' benchmark</h2><form id="bf"><div class="field"><label class="f">Business question</label><input type="text" name="question" value="' + esc(b ? b.question : '') + '" required></div><div class="grid3"><div class="field"><label class="f">Run as profile</label><select name="profileKey">' + r.profiles.map(function (p) { return '<option value="' + esc(p.key) + '"' + (b && b.profileKey === p.key ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Expected outcome</label><select name="expectOutcome"><option value="answer">Answer matches reference</option><option value="deny"' + (b && b.expectOutcome === 'deny' ? ' selected' : '') + '>Blocked by policy</option></select></div><div class="field"><label class="f">Category</label><input type="text" name="category" value="' + esc(b ? b.category : 'General') + '"></div></div><div class="field"><label class="f">Reference SQL (data team)</label><textarea class="code" name="expectedSql">' + esc(b ? b.expectedSql : '') + '</textarea><div class="help">Use CURRENT_DATE and DATE_TRUNC so the reference stays valid over time.</div></div><div class="row" style="justify-content:flex-end">' + (b ? '<button type="button" class="btn danger sm" id="bdel">Delete</button><span class="grow"></span>' : '') + '<button class="btn primary">Save</button></div></form>', function (m, close) {
+          $('#bf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.id = b ? b.id : ''; p.connId = r.connection.id; act($('button.primary', m), call('bench.save', p), 'Saved').then(function () { close(); vBench(v, r.connection.id); }); };
+          if (b) $('#bdel', m).onclick = function () { act(this, call('bench.remove', { id: b.id }), 'Deleted').then(function () { close(); vBench(v, r.connection.id); }); };
+        }, true);
+      };
+      $('#addB').onclick = function () { ed(null); };
+      $$('[data-eb]', v).forEach(function (x) { x.onclick = function () { ed(r.benchmarks.filter(function (b) { return b.id === x.dataset.eb; })[0]); }; });
+    });
+  }).catch(fail(v));
+}
+
+/* ---------------- Access policies ---------------- */
+function vPolicies(v) {
+  title('Access policies');
+  call('profiles.list').then(function (r) {
+    var ro = S.session.org.demo;
+    v.innerHTML = banner() + '<div class="row sp" style="margin-bottom:12px"><p class="muted" style="margin:0;max-width:780px">Access profiles decide which data a person can reach. Roles decide what they can do in the console. Every query is checked against the profile of the person who asked — including approved, library and API queries.</p>' + (ro ? '' : '<button class="btn primary sm" id="addP">＋ New profile</button>') + '</div>' +
+      r.profiles.map(function (p) { var pol = p.policy; return '<div class="card"><div class="row sp"><div><h3>' + esc(p.name) + '</h3><div class="small muted">' + esc(p.description || '') + '</div></div><div class="row"><span class="xs faint">' + p.users + ' people</span>' + (ro ? '' : '<button class="btn sm" data-pe="' + esc(p.id) + '">Edit</button>') + '<button class="btn sm" data-sim="' + esc(p.id) + '">Simulate</button></div></div><div style="margin-top:10px">' +
+        '<span class="pill">Sources: ' + esc(pol.connections.indexOf('*') >= 0 ? 'all' : pol.connections.length) + '</span><span class="pill">Tables: ' + esc(pol.tablesAllow.join(', ')) + (pol.tablesDeny.length ? ' except ' + esc(pol.tablesDeny.join(', ')) : '') + '</span>' + (pol.denyTags.length ? '<span class="pill tag">Denied tags: ' + esc(pol.denyTags.join(', ')) + '</span>' : '') + (pol.denyColumns.length ? '<span class="pill tag">Denied columns: ' + esc(pol.denyColumns.join(', ')) + '</span>' : '') + (pol.maskColumns.length ? '<span class="pill tag">Masked: ' + esc(pol.maskColumns.join(', ')) + '</span>' : '') + pol.rowFilters.map(function (f) { return '<span class="pill tag">Row filter: ' + esc(f.table + '.' + f.column + ' ' + f.op + ' ' + f.value) + '</span>'; }).join('') + (pol.aggregateOnly ? '<span class="pill tag">Aggregate-only' + (pol.minGroupSize > 1 ? ' · min group ' + pol.minGroupSize : '') + '</span>' : '') + '<span class="pill">Max rows ' + pol.maxRows + '</span><span class="pill">Max autonomy: ' + esc(r.autonomy[pol.autonomy]) + '</span><span class="pill">' + (pol.allowSql ? 'Hand-written SQL allowed' : 'No hand-written SQL') + '</span></div></div>'; }).join('');
+    wireBanner();
+    if ($('#addP')) $('#addP').onclick = function () { profEditor(r, null, function () { vPolicies(v); }); };
+    $$('[data-pe]', v).forEach(function (b) { b.onclick = function () { profEditor(r, r.profiles.filter(function (p) { return p.id === b.dataset.pe; })[0], function () { vPolicies(v); }); }; });
+    $$('[data-sim]', v).forEach(function (b) { b.onclick = function () {
+      var p = r.profiles.filter(function (x) { return x.id === b.dataset.sim; })[0];
+      modal('<h2>Simulate ' + esc(p.name) + '</h2><p class="muted small">Dry-run a question or SQL through the policy gate as this profile. Nothing is executed.</p><div class="grid2"><div class="field"><label class="f">Source</label><select id="simC">' + r.connections.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">User attributes (key=value, e.g. region=Northeast)</label><input type="text" id="simA" value="region=Northeast"></div></div><div class="field"><label class="f">Question or SQL</label><textarea id="simQ" class="code" style="min-height:90px">Show revenue by region this quarter</textarea></div><button class="btn primary" id="simGo">Simulate</button><div id="simOut" style="margin-top:14px"></div>', function (m) {
+        $('#simGo', m).onclick = function () { var q = $('#simQ', m).value.trim(), attrs = {}; $('#simA', m).value.split(/[,;]/).forEach(function (kv) { var a = kv.split('='); if (a[1]) attrs[a[0].trim()] = a[1].trim(); }); var payload = { profileId: p.id, connId: $('#simC', m).value, attributes: attrs }; if (/^\s*(select|with)\b/i.test(q)) payload.sql = q; else payload.question = q;
+          act(this, call('profiles.simulate', payload)).then(function (x) { $('#simOut', m).innerHTML = '<div class="row">' + st(x.decision, x.decision === 'allow' ? 'Allowed' : 'Denied') + '<span class="small" style="color:var(--red)">' + esc(x.reason || '') + '</span></div><div class="checks" style="margin:10px 0">' + x.checks.map(function (c) { return '<div class="chk">' + st(c.status) + '<div><b>' + esc(c.label) + '</b><div class="d">' + esc(c.detail) + '</div></div></div>'; }).join('') + '</div><pre class="sql">' + hl(x.sql) + '</pre>'; }); };
+      }, true);
+    }; });
+  }).catch(fail(v));
+}
+function profEditor(r, p, done) {
+  var pol = p ? p.policy : { connections: ['*'], tablesAllow: ['*'], tablesDeny: [], denyTags: [], denyColumns: [], maskColumns: [], rowFilters: [], aggregateOnly: false, minGroupSize: 0, maxRows: 1000, autonomy: 'trusted', allowSql: true };
+  var rf = pol.rowFilters.concat([{ table: '*', column: '', op: '=', value: '' }]);
+  modal('<h2>' + (p ? 'Edit ' + esc(p.name) : 'New access profile') + '</h2><form id="pf"><div class="grid2"><div class="field"><label class="f">Name</label><input type="text" name="name" value="' + esc(p ? p.name : '') + '" required></div><div class="field"><label class="f">Description</label><input type="text" name="description" value="' + esc(p ? p.description : '') + '"></div></div>' +
+    '<div class="field"><label class="f">Data sources</label><div class="row"><label class="check"><input type="checkbox" data-conn="*"' + (pol.connections.indexOf('*') >= 0 ? ' checked' : '') + '> All</label>' + r.connections.map(function (c) { return '<label class="check"><input type="checkbox" data-conn="' + esc(c.id) + '"' + (pol.connections.indexOf(c.id) >= 0 ? ' checked' : '') + '> ' + esc(c.name) + '</label>'; }).join('') + '</div></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Allowed tables (globs, comma-separated)</label><input type="text" name="tablesAllow" value="' + esc(pol.tablesAllow.join(', ')) + '"></div><div class="field"><label class="f">Denied tables</label><input type="text" name="tablesDeny" value="' + esc(pol.tablesDeny.join(', ')) + '"></div></div>' +
+    '<div class="field"><label class="f">Deny fields tagged</label><div class="row">' + r.tags.map(function (t) { return '<label class="check"><input type="checkbox" data-tag="' + esc(t) + '"' + (pol.denyTags.indexOf(t) >= 0 ? ' checked' : '') + '> ' + esc(t.replace(/_/g, ' ')) + '</label>'; }).join('') + '</div></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Denied columns (schema.table.column)</label><input type="text" name="denyColumns" value="' + esc(pol.denyColumns.join(', ')) + '"></div><div class="field"><label class="f">Masked columns</label><input type="text" name="maskColumns" value="' + esc(pol.maskColumns.join(', ')) + '"></div></div>' +
+    '<div class="field"><label class="f">Row-level filters — value may be a user attribute such as {{region}}</label>' + rf.map(function (f, i) { return '<div class="row" data-rf style="margin-bottom:6px"><input type="text" style="flex:1" placeholder="table glob (* = every table with the column)" value="' + esc(f.table) + '"><input type="text" style="flex:1" placeholder="column" value="' + esc(f.column) + '"><select style="width:70px">' + ['=', '<>', '<', '>', '<=', '>='].map(function (o) { return '<option' + (o === f.op ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select><input type="text" style="flex:1" placeholder="value or {{attribute}} (a|b for several)" value="' + esc(f.value) + '"></div>'; }).join('') + '</div>' +
+    '<div class="grid3"><label class="check"><input type="checkbox" name="aggregateOnly"' + (pol.aggregateOnly ? ' checked' : '') + '> Aggregates only</label><div class="field"><label class="f">Min group size</label><input type="number" name="minGroupSize" value="' + pol.minGroupSize + '"></div><div class="field"><label class="f">Max rows</label><input type="number" name="maxRows" value="' + pol.maxRows + '"></div></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Maximum autonomy</label><select name="autonomy">' + Object.keys(r.autonomy).map(function (k) { return '<option value="' + k + '"' + (pol.autonomy === k ? ' selected' : '') + '>' + esc(r.autonomy[k]) + '</option>'; }).join('') + '</select></div><label class="check" style="margin-top:22px"><input type="checkbox" name="allowSql"' + (pol.allowSql ? ' checked' : '') + '> May run hand-written SQL (with the SQL role)</label></div>' +
+    '<div class="row" style="justify-content:flex-end">' + (p ? '<button type="button" class="btn danger sm" id="pdel">Delete</button><span class="grow"></span>' : '') + '<button class="btn primary">Save profile</button></div></form>', function (m, close) {
+    $('#pf', m).onsubmit = function (e) {
+      e.preventDefault(); var f = formData(this);
+      var policy = { connections: $$('[data-conn]:checked', m).map(function (i) { return i.dataset.conn; }), tablesAllow: f.tablesAllow, tablesDeny: f.tablesDeny, denyTags: $$('[data-tag]:checked', m).map(function (i) { return i.dataset.tag; }), denyColumns: f.denyColumns, maskColumns: f.maskColumns,
+        rowFilters: $$('[data-rf]', m).map(function (row) { var i = $$('input,select', row); return { table: i[0].value, column: i[1].value, op: i[2].value, value: i[3].value }; }), aggregateOnly: f.aggregateOnly, minGroupSize: f.minGroupSize, maxRows: f.maxRows, autonomy: f.autonomy, allowSql: f.allowSql };
+      if (policy.connections.indexOf('*') >= 0) policy.connections = ['*'];
+      act($('button.primary', m), call('profiles.save', { id: p ? p.id : '', name: f.name, description: f.description, policy: policy }), 'Profile saved').then(function () { close(); done(); });
+    };
+    if (p) $('#pdel', m).onclick = function () { act(this, call('profiles.remove', { id: p.id }), 'Deleted').then(function () { close(); done(); }); };
+  }, true);
+}
+
+/* ---------------- Audit ---------------- */
+function vAudit(v) {
+  title('Audit trail');
+  var q = '';
+  function load() {
+    call('audit.list', { q: q, limit: 400 }).then(function (r) {
+      $('#aBody').innerHTML = '<div class="xs faint" style="padding:10px 14px">' + r.total + ' entries' + (q ? ' matching “' + esc(q) + '”' : '') + '</div><table class="tbl"><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th><th>Hash</th></tr></thead>' + r.entries.map(function (e) { return '<tr' + (/^trn_/.test(e.ref) ? ' class="click" data-turn="' + esc(e.ref) + '"' : '') + '><td class="nowrap small">' + esc(dt(e.ts)) + '</td><td class="small">' + esc(e.actor) + '</td><td><span class="st ' + (/denied|rejected|removed/.test(e.action) ? 'deny' : /pending/.test(e.action) ? 'warn' : 'info') + '">' + esc(e.action) + '</span></td><td class="small" style="max-width:520px;word-break:break-word">' + esc(e.detail) + '</td><td class="mono xs faint">' + esc(e.hash.slice(0, 12)) + '…</td></tr>'; }).join('') + '</table>';
+      $$('[data-turn]', v).forEach(function (row) { row.onclick = function () { location.hash = '#turn/' + row.dataset.turn; }; });
+    }).catch(fail($('#aBody')));
+  }
+  v.innerHTML = '<div class="row" style="margin-bottom:12px"><input type="search" id="aq" placeholder="Search actions, people, details…" style="max-width:360px"><span class="grow"></span><button class="btn sm" id="aVer">Verify hash chain</button><button class="btn sm" id="aExp">Export CSV</button></div><div id="aMsg"></div><div class="card flush" id="aBody"><div class="loading"><span class="spin"></span></div></div>';
+  $('#aq').onkeydown = function (e) { if (e.key === 'Enter') { q = this.value; load(); } };
+  $('#aVer').onclick = function () { act(this, call('audit.verify')).then(function (r) { $('#aMsg').innerHTML = '<div class="banner" style="border-color:' + (r.intact ? 'var(--teal-line)' : 'var(--red-line)') + ';background:' + (r.intact ? 'var(--teal-dim)' : 'var(--red-dim)') + '">' + (r.intact ? 'Chain intact — ' + r.entries + ' entries, each linked to the previous hash. Tip: <span class="mono xs">' + esc(r.tip.slice(0, 24)) + '…</span>' : 'Chain broken at ' + esc(r.broken.join(', '))) + '</div>'; }); };
+  $('#aExp').onclick = function () { act(this, call('audit.export')).then(function (r) { download(r.name, r.mime, r.content); }); };
+  load();
+}
+
+/* ---------------- People ---------------- */
+function vUsers(v) {
+  title('People');
+  call('users.list').then(function (r) {
+    v.innerHTML = banner() + '<div class="row sp" style="margin-bottom:12px"><p class="muted" style="margin:0">Role = what someone can do. Access profile = what data they can reach. Attributes (such as region) feed row-level filters.</p><button class="btn primary sm" id="inv">＋ Add person</button></div><div class="card flush"><table class="tbl"><thead><tr><th>Person</th><th>Role</th><th>Access profile</th><th>Attributes</th><th>Last sign-in</th><th></th></tr></thead>' +
+      r.users.map(function (u) { return '<tr><td><b>' + esc(u.name) + '</b><div class="xs faint">' + esc(u.email) + '</div></td><td>' + esc(u.roleLabel) + '</td><td class="small">' + esc(u.profileName) + '</td><td class="small mono">' + esc(Object.keys(u.attributes || {}).map(function (k) { return k + '=' + u.attributes[k]; }).join(', ')) + '</td><td class="small">' + when(u.lastLogin) + '</td><td class="nowrap">' + st(u.status) + ' <button class="btn sm ghost" data-ue="' + esc(u.id) + '">Edit</button></td></tr>'; }).join('') + '</table></div>';
+    wireBanner();
+    var form = function (u) { return '<div class="grid2"><div class="field"><label class="f">Role</label><select name="role">' + Object.keys(r.roles).map(function (k) { return '<option value="' + k + '"' + (u && u.role === k ? ' selected' : '') + '>' + esc(r.roles[k]) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Access profile</label><select name="profileId">' + r.profiles.map(function (p) { return '<option value="' + esc(p.id) + '"' + (u && u.profileId === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></div></div><div class="field"><label class="f">Attributes (key=value, comma-separated)</label><input type="text" name="attrs" value="' + esc(u ? Object.keys(u.attributes || {}).map(function (k) { return k + '=' + u.attributes[k]; }).join(', ') : '') + '" placeholder="region=Northeast"></div>'; };
+    var attrs = function (s) { var o = {}; String(s || '').split(',').forEach(function (kv) { var a = kv.split('='); if (a[1]) o[a[0].trim()] = a[1].trim(); }); return o; };
+    $('#inv').onclick = function () { modal('<h2>Add person</h2><form id="uf"><div class="grid2"><div class="field"><label class="f">Name</label><input type="text" name="name" required></div><div class="field"><label class="f">Email</label><input type="email" name="email" required></div></div>' + form(null) + '<label class="check"><input type="checkbox" name="sendEmail" checked> Email them sign-in instructions</label><div class="row" style="justify-content:flex-end"><button class="btn primary">Add</button></div></form>', function (m, close) { $('#uf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.attributes = attrs(p.attrs); act($('button.primary', m), call('users.invite', p)).then(function (x) { close(); modal('<h2>Person added</h2><p>Temporary password for <b>' + esc(x.user.email) + '</b>:</p><pre class="sql">' + esc(x.tempPassword) + '</pre><p class="muted small">' + (x.emailed ? 'We also emailed sign-in instructions.' : 'Share it securely; they should change it under Settings.') + '</p>'); vUsers(v); }); }; }, true); };
+    $$('[data-ue]', v).forEach(function (b) { b.onclick = function () { var u = r.users.filter(function (x) { return x.id === b.dataset.ue; })[0]; modal('<h2>' + esc(u.name) + '</h2><form id="ef">' + form(u) + '<div class="row" style="justify-content:flex-end"><button type="button" class="btn sm" id="rp">Reset password</button><button type="button" class="btn sm ' + (u.status === 'active' ? 'danger' : '') + '" id="tg">' + (u.status === 'active' ? 'Disable' : 'Enable') + '</button><span class="grow"></span><button class="btn primary">Save</button></div></form>', function (m, close) {
+      $('#ef', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); act($('button.primary', m), call('users.update', { id: u.id, role: p.role, profileId: p.profileId, attributes: attrs(p.attrs) }), 'Saved').then(function () { close(); vUsers(v); }); };
+      $('#tg', m).onclick = function () { act(this, call('users.update', { id: u.id, status: u.status === 'active' ? 'disabled' : 'active' }), 'Updated').then(function () { close(); vUsers(v); }); };
+      $('#rp', m).onclick = function () { act(this, call('users.resetPassword', { id: u.id })).then(function (x) { close(); modal('<h2>Temporary password</h2><pre class="sql">' + esc(x.tempPassword) + '</pre>'); }); };
+    }, true); }; });
+  }).catch(fail(v));
+}
+
+/* ---------------- Settings ---------------- */
+var AUTO = [['assist', 'Assist', 'Generates and validates SQL; the person runs it.'], ['review', 'Review', 'Validated queries wait for an approver.'], ['trusted', 'Trusted Query', 'Governed and library queries run automatically; model-written SQL is held.'], ['agent', 'Agent', 'Multi-step workflows such as driver analysis, within policy.']];
+function vSettings(v) {
+  title('Settings');
+  call('settings.get').then(function (r) {
+    var s = r.settings, cfg = perm('config'), ro = S.session.org.demo;
+    var h = banner();
+    if (cfg) {
+      h += '<div class="card"><h2>Autonomy</h2><p class="muted small" style="margin-top:-6px">Choose how much IntelliCoSQL does on its own. Each access profile can lower this further.</p><form id="sf"><div class="dial">' + AUTO.map(function (a) { return '<label class="' + (s.autonomy === a[0] ? 'on' : '') + '"><input type="radio" name="autonomy" value="' + a[0] + '"' + (s.autonomy === a[0] ? ' checked' : '') + '><b>' + a[1] + '</b><span>' + a[2] + '</span></label>'; }).join('') + '</div>' +
+        '<div class="grid3" style="margin-top:16px"><div class="field"><label class="f">SQL generation</label><select name="generation"><option value="semantic"' + (s.generation === 'semantic' ? ' selected' : '') + '>Semantic layer only (deterministic)</option><option value="hybrid"' + (s.generation === 'hybrid' ? ' selected' : '') + '>Hybrid — model fallback</option><option value="llm"' + (s.generation === 'llm' ? ' selected' : '') + '>Model-generated, policy-validated</option></select></div><div class="field"><label class="f">Model provider</label><select name="aiProvider">' + r.providers.map(function (p) { return '<option value="' + p.id + '"' + (s.aiProvider === p.id ? ' selected' : '') + '>' + esc(p.name) + (p.configured ? ' ✓' : '') + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Model (blank = default)</label><input type="text" name="aiModel" value="' + esc(s.aiModel) + '"></div></div>' +
+        '<div class="grid4"><div class="field"><label class="f">Max rows per answer</label><input type="number" name="maxRows" value="' + s.maxRows + '"></div><div class="field"><label class="f">Warn: large table w/o date filter</label><input type="number" name="requireTimeFilterRows" value="' + s.requireTimeFilterRows + '"></div><div class="field"><label class="f">Warn: rows scanned</label><input type="number" name="costWarnRows" value="' + s.costWarnRows + '"></div><div class="field"><label class="f">Fiscal year starts (month)</label><input type="number" name="fiscalYearStartMonth" min="1" max="12" value="' + s.fiscalYearStartMonth + '"></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f">Query deny rules (one regular expression per line)</label><textarea name="denyPatterns" class="code" style="min-height:90px">' + esc((s.denyPatterns || []).join('\n')) + '</textarea></div><div class="field"><label class="f">Question history retention (days, 0 = keep)</label><input type="number" name="retentionDays" value="' + s.retentionDays + '"><p class="help">The audit trail is always kept.</p></div></div><div class="row" style="justify-content:flex-end"><button class="btn primary"' + (ro ? ' disabled' : '') + '>Save settings</button></div></form></div>';
+      h += '<div class="card"><h2>Model providers</h2><p class="muted small" style="margin-top:-6px">Optional. Models receive schema metadata and approved definitions only — never row data — and every SQL they write passes the same policy gate. Keys are stored server-side per organization.</p><table class="tbl">' + r.providers.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b><div class="xs faint">' + esc(p.defaultModel || '') + '</div></td><td>' + (p.configured ? st('ok', 'Configured · ' + (p.source || 'endpoint')) : st('info', 'Not configured')) + '</td><td class="nowrap"><button class="btn sm" data-pk="' + p.id + '"' + (ro ? ' disabled' : '') + '>Set key</button> ' + (p.configured ? '<button class="btn sm" data-pt="' + p.id + '">Test</button> <button class="btn sm danger" data-pr="' + p.id + '">Remove</button>' : '') + '</td></tr>'; }).join('') + '</table></div>';
+      h += '<div class="card"><div class="row sp"><h2 style="margin:0">REST API keys</h2><button class="btn sm" id="nk"' + (ro ? ' disabled' : '') + '>＋ New key</button></div><p class="muted small">POST to the IntelliCoSQL web-app URL with <span class="mono">{"apiKey":"…","question":"…","connId":"…"}</span>. Keys act as a person and inherit that person\'s access profile.</p>' + (r.apiKeys.length ? '<table class="tbl">' + r.apiKeys.map(function (k) { return '<tr><td>' + esc(k.name) + '<div class="xs faint mono">' + esc(k.prefix) + '…</div></td><td class="small">' + esc(k.user) + '</td><td class="small">' + when(k.lastUsed) + '</td><td><button class="btn sm danger" data-rk="' + esc(k.id) + '">Revoke</button></td></tr>'; }).join('') + '</table>' : '') + '</div>';
+    }
+    h += '<div class="card"><h2>Your account</h2><p class="small muted">' + esc(S.session.user.email) + ' · ' + esc(S.session.user.roleLabel) + ' · ' + esc(S.session.profile.name) + '</p>' + (ro ? '' : '<form id="pw" class="grid3"><input type="password" name="current" placeholder="Current password"><input type="password" name="next" placeholder="New password (10+)" minlength="10"><button class="btn">Change password</button></form>') + '<p class="help">IntelliCoSQL ' + esc(r.version) + ' · ' + esc(r.org.name) + ' · ' + esc(r.org.planLabel) + '</p></div>';
+    v.innerHTML = h; wireBanner();
+    $$('.dial input', v).forEach(function (i) { i.onchange = function () { $$('.dial label', v).forEach(function (l) { l.classList.toggle('on', $('input', l).checked); }); }; });
+    if ($('#sf')) $('#sf').onsubmit = function (e) { e.preventDefault(); act($('button.primary', this), call('settings.update', { settings: formData(this) }), 'Settings saved').then(function () { call('auth.me').then(function (s2) { S.session = s2; }); }); };
+    $$('[data-pk]', v).forEach(function (b) { b.onclick = function () { var id = b.dataset.pk; modal('<h2>' + esc(b.closest('tr').querySelector('b').textContent) + '</h2><form id="kf">' + (id === 'compatible' || id === 'azure' ? '<div class="field"><label class="f">' + (id === 'azure' ? 'Deployment chat-completions URL' : 'Base URL (…/v1)') + '</label><input type="text" name="baseUrl"></div>' : '') + '<div class="field"><label class="f">API key' + (id === 'compatible' ? ' (optional)' : '') + '</label><input type="password" name="key" autocomplete="off"></div><div class="row" style="justify-content:flex-end"><button class="btn primary">Save</button></div></form>', function (m, close) { $('#kf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.provider = id; act($('button.primary', m), call('settings.saveProvider', p), 'Saved').then(function () { close(); vSettings(v); }); }; }); }; });
+    $$('[data-pt]', v).forEach(function (b) { b.onclick = function () { act(b, call('settings.testProvider', { provider: b.dataset.pt })).then(function (x) { toast((x.ok ? 'Ready' : 'Unexpected reply') + ' · ' + x.ms + ' ms', !x.ok); }); }; });
+    $$('[data-pr]', v).forEach(function (b) { b.onclick = function () { act(b, call('settings.saveProvider', { provider: b.dataset.pr, remove: true }), 'Removed').then(function () { vSettings(v); }); }; });
+    if ($('#nk')) $('#nk').onclick = function () { ask('New API key', 'Name', { ok: 'Create' }).then(function (n) { if (n) call('apikeys.create', { name: n }).then(function (x) { modal('<h2>API key created</h2><p class="muted small">Copy it now — it is shown once.</p><pre class="sql">' + esc(x.key) + '</pre>'); vSettings(v); }).catch(function (e) { toast(e.message, true); }); }); };
+    $$('[data-rk]', v).forEach(function (b) { b.onclick = function () { act(b, call('apikeys.revoke', { id: b.dataset.rk }), 'Revoked').then(function () { vSettings(v); }); }; });
+    if ($('#pw')) $('#pw').onsubmit = function (e) { e.preventDefault(); act($('button', this), call('auth.changePassword', formData(this)), 'Password changed'); };
+  }).catch(fail(v));
+}
+
+/* ---------------- Platform ---------------- */
+function vPlatform(v) {
+  title('Platform');
+  call('platform.tenants').then(function (r) {
+    v.innerHTML = '<p class="muted">Every organization on this IntelliCoSQL deployment. Platform owners are set in the Script property PLATFORM_OWNERS.</p><div class="card flush"><table class="tbl"><thead><tr><th>Organization</th><th>Plan</th><th>Usage</th><th>Trial ends</th><th>Status</th><th></th></tr></thead>' +
+      r.tenants.map(function (t) { return '<tr><td><b>' + esc(t.name) + '</b><div class="xs faint">' + esc(t.owner) + ' · ' + t.users + ' people · ' + t.sources + ' sources · ' + esc(t.industry) + '</div></td><td>' + st(t.plan, t.planLabel) + '</td><td class="small">' + t.queriesUsed + ' / ' + (t.queryQuota || '∞') + '</td><td class="small">' + (t.trialEnds ? esc(dt(t.trialEnds)) : '—') + '</td><td>' + st(t.status) + '</td><td>' + (t.demo ? '<span class="xs faint">demo</span>' : '<button class="btn sm" data-t="' + esc(t.id) + '">Manage</button>') + '</td></tr>'; }).join('') + '</table></div>';
+    $$('[data-t]', v).forEach(function (b) { b.onclick = function () { var t = r.tenants.filter(function (x) { return x.id === b.dataset.t; })[0]; modal('<h2>' + esc(t.name) + '</h2><form id="tf"><div class="grid2"><div class="field"><label class="f">Plan</label><select name="plan">' + Object.keys(r.plans).map(function (k) { return '<option value="' + k + '"' + (t.plan === k ? ' selected' : '') + '>' + esc(r.plans[k].label) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Question quota (0 = unlimited)</label><input type="number" name="queryQuota" value="' + t.queryQuota + '"></div><div class="field"><label class="f">Extend trial by days</label><input type="number" name="extendDays" value="0"></div><div class="field"><label class="f">Status</label><select name="status"><option' + (t.status === 'active' ? ' selected' : '') + '>active</option><option' + (t.status === 'suspended' ? ' selected' : '') + '>suspended</option></select></div></div><div class="row" style="justify-content:flex-end"><button class="btn primary">Save</button></div></form>', function (m, close) { $('#tf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); p.id = t.id; if (Number(p.extendDays) <= 0) delete p.extendDays; act($('button.primary', m), call('platform.updateTenant', p), 'Saved').then(function () { close(); vPlatform(v); }); }; }); }; });
+  }).catch(fail(v));
+}
+
+/* ---------------- boot ---------------- */
+function boot() {
+  var t = store('cs_token');
+  if (!t) { renderAuth(); return; }
+  S.token = t;
+  call('auth.me').then(function (s) { S.session = s; renderShell(); }).catch(function () { signOutLocal(); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
