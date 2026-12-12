@@ -6,7 +6,7 @@
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="brand/logo-192.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<meta property="og:image" content="https://cosql.intellisoft-tech.com/brand/logo-512.png">
+<meta property="og:image" content="https://cosql.intellisoft-tech.com/img/hero-og.jpg">
 <meta name="intellicosql-api-base" content="https://script.google.com/macros/s/AKfycbxvbToMNs31kvyS3C-BQeKWUNxv4UztxOOghKHPdDPg0ihnqKVXKO-zvJc1BKwGtA4/exec">
 <meta name="description" content="IntelliCoSQL™ by Intellisoft Technologies — governed conversational analytics: plain-English questions, trusted SQL, policy enforcement and explainable answers.">
 <title>IntelliCoSQL™ — Governed Conversational Analytics for Enterprise Data</title>
@@ -608,6 +608,13 @@ section[id]{scroll-margin-top:24px}
 .ready .fine{font-size:12px;color:var(--text-faint);margin:18px 0 0;line-height:1.6}
 @media(max-width:860px){.ready-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.navcta{padding:7px 10px;font-size:11px;white-space:nowrap}nav .logo span{display:none}.ready{padding:20px 18px}}
+.hero-banner{padding:0;border-bottom:1px solid var(--line);background:#050b1a}
+.hb{position:relative;max-width:1680px;margin:0 auto;line-height:0}
+.hb img{width:100%;height:auto;display:block}
+.hb .hs{position:absolute;border-radius:999px;transition:box-shadow .2s,background .2s}
+.hb .hs:hover{background:rgba(79,209,197,.08);box-shadow:0 0 0 1px var(--teal-line),0 0 28px rgba(79,209,197,.25)}
+.hb .hs:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hb .hs.nl{border-radius:4px}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -616,6 +623,16 @@ section[id]{scroll-margin-top:24px}
 <body>
 <header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><img class="logo-mark" src="brand/logo-96.png" alt="IntelliCoSQL logo" width="30" height="30"><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
 
+
+<section class="hero-banner" aria-label="IntelliCoSQL — ask in plain English, get governed answers"><div class="hb">
+  <img src="img/hero.webp" srcset="img/hero-1200.webp 1200w, img/hero.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" fetchpriority="high" decoding="async" alt="IntelliCoSQL: Ask in plain English. Get governed answers. The Query Studio turns “Show revenue by region for Q3” into validated SQL and a revenue-by-region chart, with an audit log showing the query validated, the access policy applied and row-level security enforced.">
+  <a class="hs" href="/app/?start=demo" style="left:6.4%;top:59.6%;width:13.8%;height:5.8%" aria-label="Start exploring the IntelliCoSQL demo"></a>
+  <a class="hs" href="#security" style="left:21.1%;top:59.6%;width:11.9%;height:5.8%" aria-label="View governance"></a>
+  <a class="hs nl" href="#capabilities" style="left:76.1%;top:4.1%;width:3.8%;height:3%" aria-label="Platform"></a>
+  <a class="hs nl" href="#security" style="left:81.2%;top:4.1%;width:5%;height:3%" aria-label="Governance"></a>
+  <a class="hs nl" href="#compliance" style="left:87.6%;top:4.1%;width:3.6%;height:3%" aria-label="Security"></a>
+  <a class="hs nl" href="#architecture" style="left:92.5%;top:4.1%;width:2.5%;height:3%" aria-label="Docs"></a>
+</div></section>
 
 <section class="product-title-strip">
   <div class="wrap">
