@@ -175,7 +175,7 @@ pre.sql .kw{color:var(--teal)}pre.sql .fn{color:var(--amber)}pre.sql .str{color:
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbxvbToMNs31kvyS3C-BQeKWUNxv4UztxOOghKHPdDPg0ihnqKVXKO-zvJc1BKwGtA4/exec';
-var VERSION = '1.0.3';
+var VERSION = '1.0.4';
 var S = { token: null, session: null, route: 'ask', sources: null, connId: null, convId: null, turns: [] };
 var useGas = !/^https?:/.test(API_URL) && typeof google !== 'undefined' && google.script && google.script.run;
 

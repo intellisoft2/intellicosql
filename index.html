@@ -573,6 +573,20 @@ section[id]{scroll-margin-top:24px}
 .pt-lede em{background:none;border-bottom:1px solid rgba(79,209,197,.45)}
 .pt-meta{margin-top:24px;gap:8px}.pt-meta span{font-size:11px;padding:7px 11px}
 @media(max-width:640px){.product-title-strip{padding:40px 0 28px}.product-title-strip h1.pt-title{font-size:34px}.product-title-strip p.pt-lede{font-size:16px}}
+
+/* ===== Image rendering refinements ===== */
+.shot{border-radius:6px;padding:8px;max-width:1040px;margin-left:auto;margin-right:auto}
+.shot::before{border-radius:6px}
+.shot img{width:100%;height:auto;border-radius:3px;background:#0d1520;image-rendering:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.shot.shot-hero{max-width:1000px}
+.shot.tall{max-width:920px}
+.shot.wide{max-width:1180px}
+.shot figcaption{padding:12px 6px 4px;line-height:1.5}
+@media(max-width:760px){
+  .shot{padding:5px;border-radius:5px}
+  .shot.wide img{aspect-ratio:4/3;object-fit:cover;object-position:50% 55%}
+  .shot figcaption{font-size:12.5px;padding:10px 4px 2px}
+}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -591,7 +605,7 @@ section[id]{scroll-margin-top:24px}
   </div>
 </section>
 
-<section class="showcase"><div class="wrap"><figure class="shot reveal shot-hero"><img src="img/workspace.webp" alt="IntelliCoSQL conversational analytics: a question about Q3 enterprise revenue by region answered with a governed, validated query, a chart, policy checks and an audit trail" fetchpriority="high" decoding="async"><figcaption><span>Conversational workspace</span>Question → governed SQL → answer, with policy checks and an audit entry on every turn</figcaption></figure></div></section>
+<section class="showcase"><div class="wrap"><figure class="shot reveal shot-hero"><img src="img/workspace.webp" width="1143" height="830" alt="IntelliCoSQL conversational analytics: a question about Q3 enterprise revenue by region answered with a governed, validated query, a chart, policy checks and an audit trail" fetchpriority="high" decoding="async"><figcaption><span>Conversational workspace</span>Question → governed SQL → answer, with policy checks and an audit entry on every turn</figcaption></figure></div></section>
 
 <section class="hero corner-marks">
   <div class="wrap">
@@ -710,7 +724,7 @@ section[id]{scroll-margin-top:24px}
       </div>
     </div>
 
-<figure class="shot reveal "><img src="img/conversation.webp" alt="A business user asks for revenue by channel in plain English and reads the answer, chart and key figures on screen" loading="lazy" decoding="async"><figcaption><span>From question to insight</span>Business users ask in plain English and get the answer, the chart and the key figures — no SQL required</figcaption></figure>
+<figure class="shot reveal"><img src="img/conversation.webp" width="1800" height="1012" alt="A business user asks for revenue by channel in plain English and reads the answer, chart and key figures on screen" loading="lazy" decoding="async"><figcaption><span>From question to insight</span>Business users ask in plain English and get the answer, the chart and the key figures — no SQL required</figcaption></figure>
     <div class="callout reveal">
       <div class="mark">⧉</div>
       <div>
@@ -781,7 +795,7 @@ section[id]{scroll-margin-top:24px}
       <span class="db-pill">Databricks</span>
       <span class="db-pill">JDBC / ODBC</span>
     </div>
-    <figure class="shot reveal "><img src="img/multicloud.webp" alt="One central intelligence hub connected to data in AWS, Microsoft Azure, Google Cloud, Oracle Cloud and on-premises infrastructure" loading="lazy" decoding="async"><figcaption><span>One layer, every source</span>Queries run where the data lives — no copies into the AI layer</figcaption></figure>
+    <figure class="shot reveal wide"><img src="img/multicloud.webp" width="1800" height="690" alt="One central intelligence hub connected to data in AWS, Microsoft Azure, Google Cloud, Oracle Cloud and on-premises infrastructure" loading="lazy" decoding="async"><figcaption><span>One layer, every source</span>Queries run where the data lives — no copies into the AI layer</figcaption></figure>
   </div>
 </section>
 
@@ -822,7 +836,7 @@ section[id]{scroll-margin-top:24px}
         </div>
       </div>
     </div>
-    <figure class="shot reveal "><img src="img/governance.webp" alt="A shield over protected databases with encryption, compliance monitoring and verified-identity access controls" loading="lazy" decoding="async"><figcaption><span>Governed by design</span>Read-only validation, role-based access and a tamper-evident audit trail around every data store</figcaption></figure>
+    <figure class="shot reveal"><img src="img/governance.webp" width="2096" height="1184" alt="IntelliCoSQL security: a shield over protected databases with encryption at rest, compliance monitoring and verified-identity access" loading="lazy" decoding="async"><figcaption><span>Governed by design</span>Read-only validation, role-based access and a tamper-evident audit trail around every data store</figcaption></figure>
   </div>
 </section>
 
@@ -957,7 +971,7 @@ section[id]{scroll-margin-top:24px}
       </table>
     </div>
 
-<figure class="shot reveal "><img src="img/report.webp" alt="Executive overview with revenue, customer and deal-size KPIs, monthly revenue growth and revenue by segment" loading="lazy" decoding="async"><figcaption><span>Decision-ready output</span>Answers promoted into governed reports with SQL, access decisions and audit evidence</figcaption></figure>
+<figure class="shot reveal tall"><img src="img/report.webp" width="1397" height="972" alt="Executive overview with revenue, customer and deal-size KPIs, monthly revenue growth and revenue by segment" loading="lazy" decoding="async"><figcaption><span>Decision-ready output</span>Answers promoted into governed reports with SQL, access decisions and audit evidence</figcaption></figure>
     <div class="report-grid reveal">
       <div class="report-card">
         <div class="eyebrow" style="margin-bottom:12px"><span class="tag">REPORT</span> Decision-Ready Output</div>
