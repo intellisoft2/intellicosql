@@ -619,20 +619,45 @@ section[id]{scroll-margin-top:24px}
 .hc .hs{position:absolute;border-radius:14px;transition:box-shadow .2s,background .2s}
 .hc .hs:hover{background:rgba(79,209,197,.08);box-shadow:0 0 0 1px var(--teal-line),0 0 28px rgba(79,209,197,.25)}
 .hc .hs:focus-visible,.hc-nav:focus-visible,.hc-thumb:focus-visible,.hc-open:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.hc-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,12,24,.62);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .2s,border-color .2s}
-.hc-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hc-nav.prev{left:16px}.hc-nav.next{right:16px}
-.hc:hover .hc-nav,.hc:focus-within .hc-nav{opacity:1}.hc-nav:hover{background:rgba(79,209,197,.18);border-color:var(--teal-line)}
+.hc-nav{position:absolute;top:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,12,24,.62);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .2s,border-color .2s}
+.hc-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hc-nav.prev{right:118px}.hc-nav.next{right:82px}
+.hc-nav{opacity:1}.hc-nav:hover{background:rgba(79,209,197,.18);border-color:var(--teal-line)}
 .hc-count,.hc-open{position:absolute;top:14px;font:500 11.5px var(--mono);letter-spacing:.08em;color:#dfe8f2;background:rgba(6,12,24,.66);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;backdrop-filter:blur(6px)}
-.hc-count{right:16px}.hc-open{right:84px;text-decoration:none;opacity:0;transition:opacity .25s}.hc:hover .hc-open,.hc:focus-within .hc-open{opacity:1}
+.hc-count{right:16px}.hc-open{right:158px;text-decoration:none;opacity:0;transition:opacity .25s}.hc:hover .hc-open,.hc:focus-within .hc-open{opacity:1}
 .hc-bar{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:0 0 10px 10px;overflow:hidden;background:rgba(255,255,255,.08)}.hc-bar i{display:block;height:100%;width:0;background:var(--teal)}
 .hc-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:16px 0 0}
 .hc-thumb{min-width:0;display:flex;flex-direction:column;gap:7px;padding:0;background:none;border:0;cursor:pointer;text-align:left;color:var(--text-dim)}
 .hc-thumb img{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);opacity:.55;transition:opacity .2s,border-color .2s,transform .2s;display:block}
 .hc-thumb span{font:500 12px var(--body);letter-spacing:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hc-thumb:hover img{opacity:.85}.hc-thumb[aria-pressed=true] img{opacity:1;border-color:var(--teal)}.hc-thumb[aria-pressed=true] span{color:var(--teal)}
-@media(max-width:760px){.hero-carousel{padding:20px 0 28px}.hc{padding:0 14px}.hc-stage{border-radius:8px}.hc-strip{display:flex;overflow-x:auto;padding:12px 0 0;scroll-snap-type:x mandatory}.hc-thumb{flex:0 0 42%;scroll-snap-align:start}.hc-nav{opacity:1;width:36px;height:36px}.hc-nav.prev{left:8px}.hc-nav.next{right:8px}.hc-open{display:none}.hc-count{right:10px;top:10px;font-size:10px}}
+@media(max-width:760px){.hero-carousel{padding:20px 0 28px}.hc{padding:0 14px}.hc-stage{border-radius:8px}.hc-strip{display:flex;overflow-x:auto;padding:12px 0 0;scroll-snap-type:x mandatory}.hc-thumb{flex:0 0 42%;scroll-snap-align:start}.hc-nav{width:26px;height:26px;top:8px}.hc-nav.prev{right:96px}.hc-nav.next{right:64px}.hc-open{display:none}.hc-count{right:10px;top:10px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hc-slide,.hc-slide.is-on{transition:none}}
+.hc-stage{container-type:inline-size}
+.hc-copy{position:absolute;left:3.2%;display:flex;flex-direction:column;align-items:flex-start;color:var(--text)}
+.hc-copy.bottom{top:auto;bottom:2.2%;width:44%}.hc-copy.bottom .hc-stats{border-top:0;padding-top:0}
+.hc-eb{font:500 .95cqw/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center;gap:.8cqw;margin-bottom:1.5cqw}
+.hc-eb::before{content:'';width:1.5cqw;height:1px;background:var(--teal)}.hc-eb span{color:var(--teal)}
+.hc-h{font-family:var(--display);font-weight:600;font-size:calc(var(--hs)*1cqw);line-height:1.06;letter-spacing:-.02em;color:var(--text);margin:0 0 1.6cqw}
+.hc-h em{font-style:normal;color:var(--teal)}
+.hc-p{font-family:var(--body);font-size:1.42cqw;line-height:1.6;color:var(--text-dim);margin:0 0 2.3cqw;max-width:var(--pw,34cqw)}
+.hc-cta{display:flex;gap:1.1cqw;margin-bottom:3cqw}
+.hc-cta .btn{font-size:1.08cqw;padding:1.15cqw 1.8cqw;white-space:nowrap}
+.hc-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:1.6cqw}
+.hc-stats div{display:flex;flex-direction:column;gap:.35cqw;padding-right:1.5cqw;margin-right:1.5cqw;border-right:1px solid var(--line-soft)}
+.hc-stats div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hc-stats b{font:600 1.85cqw/1 var(--display);color:var(--text);letter-spacing:-.01em}
+.hc-stats span{white-space:nowrap;font:500 .82cqw/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.hc-stats.chips{border-top:0;padding-top:0;gap:.9cqw}
+.hc-stats.chips div{border:1px solid var(--line);background:rgba(16,22,29,.7);padding:1cqw 1.3cqw;margin:0}
+.hc-stats.chips div:last-child{padding-right:1.3cqw}
+.hc-stats.chips b{font-size:1.45cqw}
+.hc-foot{position:absolute;bottom:2.4%;font:500 .8cqw/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hc-foot.l{left:2.4%}.hc-foot.r{right:2.4%}
+.hc-note{position:absolute;left:0;right:0;top:88%;text-align:center;font:500 .95cqw/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.hc-slide .btn{position:relative}
+@media(max-width:760px){.hc-p,.hc-stats,.hc-foot,.hc-note,.hc-copy.bottom,.hc-cta,.hc-eb{display:none}.hc-h{font-size:calc(var(--hs)*1.05cqw)}}
+
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
@@ -644,56 +669,16 @@ section[id]{scroll-margin-top:24px}
 
 <section class="hero-carousel" aria-label="IntelliCoSQL product tour"><div class="hc" data-hc tabindex="0" aria-roledescription="carousel" aria-label="IntelliCoSQL product tour, 5 slides">
   <div class="hc-stage">
-    <figure class="hc-slide is-on" data-n="0" role="group" aria-roledescription="slide" aria-label="1 of 5: Ask in words. Decide with trust."><img src="img/hero-1.webp" srcset="img/hero-1-1200.webp 1200w, img/hero-1.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL conversational workspace: a question about Q4 revenue by region versus target, a governed AI answer, policy chips for governance, row-level security, PII masking and audit logging, a revenue-versus-target chart, validated SQL and data lineage." decoding="async" fetchpriority="high"><a class="hs" href="/app/?start=trial" style="left:3.25%;top:56.9%;width:13.3%;height:6.1%" aria-label="Start asking — start a free trial"></a><a class="hs" href="/app/?start=demo" style="left:17.95%;top:56.9%;width:14.65%;height:6.1%" aria-label="Explore the live demo"></a></figure>
-    <figure class="hc-slide" data-n="1" role="group" aria-roledescription="slide" aria-label="2 of 5: Ask in plain English. Get governed SQL." aria-hidden="true"><img src="img/hero-2.webp" srcset="img/hero-2-1200.webp 1200w, img/hero-2.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL turns “Show me Q4 revenue by region” into validated, governed SQL with a revenue-by-region chart, revenue mix, data lineage and policy checks." decoding="async" loading="lazy"><a class="hs" href="/app/?start=trial" style="left:3.25%;top:56.9%;width:13.3%;height:6.1%" aria-label="Start asking — start a free trial"></a><a class="hs" href="/app/?start=demo" style="left:17.95%;top:56.9%;width:14.65%;height:6.1%" aria-label="Explore the live demo"></a></figure>
-    <figure class="hc-slide" data-n="2" role="group" aria-roledescription="slide" aria-label="3 of 5: Governance built in. Not bolted on." aria-hidden="true"><img src="img/hero-3.webp" srcset="img/hero-3-1200.webp 1200w, img/hero-3.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="Governance built in, not bolted on: catalog, access, masking and audit controls are enforced on every question, with controls mapped to SOC 2 and ISO/IEC 27001 and an audit evidence pack." decoding="async" loading="lazy"></figure>
-    <figure class="hc-slide" data-n="3" role="group" aria-roledescription="slide" aria-label="4 of 5: One question. Every warehouse." aria-hidden="true"><img src="img/hero-4.webp" srcset="img/hero-4-1200.webp 1200w, img/hero-4.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="One question across every warehouse: the IntelliCoSQL hub connects Snowflake, BigQuery and Databricks through one governed semantic layer, with data lineage from source tables to the Q4 revenue view." decoding="async" loading="lazy"></figure>
-    <figure class="hc-slide" data-n="4" role="group" aria-roledescription="slide" aria-label="5 of 5: Board-ready in seconds." aria-hidden="true"><img src="img/hero-5.webp" srcset="img/hero-5-1200.webp 1200w, img/hero-5.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="A board-ready executive report for Q4: executive summary by region, revenue versus target chart, generated SQL, total revenue trend, revenue mix and data lineage." decoding="async" loading="lazy"></figure>
+    <figure class="hc-slide is-on" data-n="0" role="group" aria-roledescription="slide" aria-label="1 of 5: Ask in words. Decide with trust."><img src="img/hero-1.webp" srcset="img/hero-1-1200.webp 1200w, img/hero-1.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL conversational workspace: a question about Q4 revenue by region versus target, a governed AI answer, policy chips for governance, row-level security, PII masking and audit logging, a revenue-versus-target chart, validated SQL and data lineage." decoding="async" fetchpriority="high"><div class="hc-copy" style="top:21%;width:40%;--hs:4.3;--pw:35cqw"><div class="hc-eb"><span>§01</span> Conversational analytics</div><h2 class="hc-h">Ask in words.<br>Decide with <em>trust.</em></h2><p class="hc-p">Governed conversational analytics that turns natural language into audited, policy-compliant SQL — delivering board-ready insights in seconds.</p><div class="hc-cta"><a class="btn btn-primary" href="/app/?start=trial">Start free trial</a><a class="btn btn-secondary" href="/app/?start=demo">Explore the live demo</a></div><div class="hc-stats"><div><b>100%</b><span>Policy-enforced</span></div><div><b>4</b><span>Autonomy levels</span></div><div><b>9</b><span>Connectors</span></div><div><b>Full</b><span>Audit trail</span></div></div></div><div class="hc-foot l">Enterprise-ready · Runs on Google Cloud</div></figure>
+    <figure class="hc-slide" data-n="1" role="group" aria-roledescription="slide" aria-label="2 of 5: Ask in plain English. Get governed SQL." aria-hidden="true"><img src="img/hero-2.webp" srcset="img/hero-2-1200.webp 1200w, img/hero-2.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="IntelliCoSQL turns “Show me Q4 revenue by region” into validated, governed SQL with a revenue-by-region chart, revenue mix, data lineage and policy checks." decoding="async" loading="lazy"><div class="hc-copy" style="top:20%;width:42%;--hs:3.9;--pw:36cqw"><div class="hc-eb"><span>§02</span> Governed SQL</div><h2 class="hc-h">Ask in plain English.<br>Get <em>governed SQL.</em></h2><p class="hc-p">Every question becomes validated, read-only SQL — checked against your access policies before it runs, and explained after.</p><div class="hc-cta"><a class="btn btn-primary" href="/app/?start=trial">Start free trial</a><a class="btn btn-secondary" href="#pocLab">Launch interactive PoC</a></div><div class="hc-stats"><div><b>100%</b><span>Policy-enforced</span></div><div><b>4</b><span>Autonomy levels</span></div><div><b>9</b><span>Connectors</span></div><div><b>Full</b><span>Audit trail</span></div></div></div><div class="hc-foot l">Enterprise-ready · Runs on Google Cloud</div></figure>
+    <figure class="hc-slide" data-n="2" role="group" aria-roledescription="slide" aria-label="3 of 5: Governance built in. Not bolted on." aria-hidden="true"><img src="img/hero-3.webp" srcset="img/hero-3-1200.webp 1200w, img/hero-3.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="Governance built in, not bolted on: catalog, access, masking and audit controls are enforced on every question, with controls mapped to SOC 2 and ISO/IEC 27001 and an audit evidence pack." decoding="async" loading="lazy"><div class="hc-copy" style="top:17%;width:50%;--hs:4.2;--pw:44cqw"><div class="hc-eb"><span>§03</span> Governance</div><h2 class="hc-h">Governance built in.<br><em>Not bolted on.</em></h2><p class="hc-p">Every question is checked against policy before it runs — so insights are fast, compliant, and audit-ready by default.</p></div><div class="hc-foot l">Enterprise-ready · Runs on Google Cloud</div><div class="hc-note">Controls mapped to SOC 2 and ISO/IEC 27001 · audit evidence pack included</div><div class="hc-foot r">IntelliCoSQL — Governed conversational analytics</div></figure>
+    <figure class="hc-slide" data-n="3" role="group" aria-roledescription="slide" aria-label="4 of 5: One question. Every warehouse." aria-hidden="true"><img src="img/hero-4.webp" srcset="img/hero-4-1200.webp 1200w, img/hero-4.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="One question across every warehouse: the IntelliCoSQL hub connects Snowflake, BigQuery and Databricks through one governed semantic layer, with data lineage from source tables to the Q4 revenue view." decoding="async" loading="lazy"><div class="hc-copy" style="top:21%;width:32%;--hs:3.7;--pw:29cqw"><div class="hc-eb"><span>§04</span> Multi-cloud</div><h2 class="hc-h">One question.<br><em>Every</em> warehouse.</h2><p class="hc-p">Ask once in natural language. Get one governed, audited answer across every cloud warehouse.</p><div class="hc-stats chips"><div><b>100%</b><span>Policy-enforced</span></div><div><b>4</b><span>Autonomy levels</span></div><div><b>3 clouds</b><span>One semantic layer</span></div></div></div><div class="hc-foot l">Enterprise-ready · Runs on Google Cloud</div><div class="hc-foot r">One governed answer across clouds</div></figure>
+    <figure class="hc-slide" data-n="4" role="group" aria-roledescription="slide" aria-label="5 of 5: Board-ready in seconds." aria-hidden="true"><img src="img/hero-5.webp" srcset="img/hero-5-1200.webp 1200w, img/hero-5.webp 2048w" sizes="(max-width:1680px) 100vw, 1680px" width="2048" height="1152" alt="A board-ready executive report for Q4: executive summary by region, revenue versus target chart, generated SQL, total revenue trend, revenue mix and data lineage." decoding="async" loading="lazy"><div class="hc-copy" style="top:14.5%;width:40%;--hs:4.4"><h2 class="hc-h">Board-ready<br>in <em>seconds.</em></h2></div><div class="hc-copy bottom"><div class="hc-stats"><div><b>100%</b><span>Policy-enforced</span></div><div><b>4</b><span>Autonomy levels</span></div><div><b>9</b><span>Connectors</span></div><div><b>Full</b><span>Audit trail</span></div></div></div><div class="hc-foot r">Enterprise-ready · Runs on Google Cloud</div></figure>
     <button type="button" class="hc-nav prev" data-hc-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hc-nav next" data-hc-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <span class="hc-count" aria-live="polite">1 / 5</span><a class="hc-open" href="img/hero-1.webp" target="_blank" rel="noopener">Open full size ↗</a><span class="hc-bar"><i></i></span>
+    <span class="hc-count" aria-live="polite">1 / 5</span><span class="hc-bar"><i></i></span>
   </div>
   <div class="hc-strip" role="group" aria-label="Choose a slide"><button type="button" class="hc-thumb" data-hc-go="0" aria-pressed="true" aria-label="Show slide 1: Ask in words. Decide with trust."><img src="img/hero-1-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Ask in words. Decide with trust.</span></button><button type="button" class="hc-thumb" data-hc-go="1" aria-pressed="false" aria-label="Show slide 2: Ask in plain English. Get governed SQL."><img src="img/hero-2-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Ask in plain English. Get governed SQL.</span></button><button type="button" class="hc-thumb" data-hc-go="2" aria-pressed="false" aria-label="Show slide 3: Governance built in. Not bolted on."><img src="img/hero-3-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Governance built in. Not bolted on.</span></button><button type="button" class="hc-thumb" data-hc-go="3" aria-pressed="false" aria-label="Show slide 4: One question. Every warehouse."><img src="img/hero-4-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>One question. Every warehouse.</span></button><button type="button" class="hc-thumb" data-hc-go="4" aria-pressed="false" aria-label="Show slide 5: Board-ready in seconds."><img src="img/hero-5-thumb.webp" width="320" height="180" alt="" loading="lazy"><span>Board-ready in seconds.</span></button></div>
 </div></section>
-
-<section class="hero corner-marks">
-  <div class="wrap">
-    <div class="hero-inner">
-      <div>
-        <div class="eyebrow"><span class="tag">§00</span> Enterprise Data Intelligence</div>
-        <h1>Ask your enterprise<br>data. Get <span class="hl">trusted</span> answers.</h1>
-        <p class="lede">Ask business questions in natural language and receive governed SQL, validated results, visual analysis, and explainable insight — while your existing identity, access, and data policies remain in control.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/app/?start=trial">Start free trial</a>
-          <a class="btn btn-secondary" href="/app/?start=demo">Explore the live demo</a>
-          <a class="btn btn-secondary" href="#pocLab">Launch Interactive PoC</a>
-        </div>
-      </div>
-
-      <div class="console" id="console">
-        <div class="console-bar"><span class="dots"><i></i><i></i><i></i></span>ASK → UNDERSTAND → GENERATE → VALIDATE</div>
-        <div class="console-body">
-          <div class="console-line"><span class="prompt">&gt;</span> <span class="console-q" id="typedq"></span><span class="caret" id="caret"></span></div>
-
-          <div class="console-sql" id="sqlblock"><span class="kw">SELECT</span> <span class="col">customer_name</span>, <span class="fn">SUM</span>(<span class="col">revenue</span>) <span class="kw">AS</span> qtr_revenue
-<span class="kw">FROM</span> <span class="col">sales.transactions</span>
-<span class="kw">WHERE</span> <span class="col">quarter</span> = <span class="kw">CURRENT_QUARTER</span>
-<span class="kw">GROUP BY</span> <span class="col">customer_name</span>
-<span class="kw">HAVING</span> <span class="fn">SUM</span>(<span class="col">revenue</span>) &gt; 500000;</div>
-
-          <div class="console-stamp" id="stamp">VALIDATED · READ-ONLY · RBAC: ANALYST</div>
-
-          <div class="console-result" id="resultbars">
-            <div class="bar" data-h="38"><span>Acme</span></div>
-            <div class="bar" data-h="71"><span>Nova</span></div>
-            <div class="bar" data-h="52"><span>Orbis</span></div>
-            <div class="bar" data-h="90"><span>Ferro</span></div>
-            <div class="bar" data-h="63"><span>Halix</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="pipeline">
   <div class="wrap">
@@ -1184,6 +1169,7 @@ section[id]{scroll-margin-top:24px}
   (function(){
     const question = "Which customers generated more than $500,000 in revenue this quarter?";
     const typedEl = document.getElementById('typedq');
+    if(!typedEl) return;
     const caret = document.getElementById('caret');
     const sqlBlock = document.getElementById('sqlblock');
     const stamp = document.getElementById('stamp');
@@ -1326,7 +1312,7 @@ section[id]{scroll-margin-top:24px}
   function go(k,user){n=(k+slides.length)%slides.length;
     slides.forEach(function(s,i){var on=i===n;s.classList.toggle('is-on',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');s.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1;});});
     thumbs.forEach(function(t,i){t.setAttribute('aria-pressed',String(i===n));});
-    v.querySelector('.hc-count').textContent=(n+1)+' / '+slides.length;v.querySelector('.hc-open').href=slides[n].querySelector('img').getAttribute('src');
+    v.querySelector('.hc-count').textContent=(n+1)+' / '+slides.length;
     var nx=slides[(n+1)%slides.length].querySelector('img');if(nx.loading==='lazy')nx.loading='eager';
     var t=thumbs[n],st=t.parentNode;if(st.scrollWidth>st.clientWidth)st.scrollTo({left:t.offsetLeft-st.clientWidth/2+t.clientWidth/2,behavior:'smooth'});
     if(user){auto=false;bar.style.width='0';}t0=performance.now();}
