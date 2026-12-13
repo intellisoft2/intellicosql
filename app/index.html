@@ -51,7 +51,12 @@ label.f{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-tran
 .tab.active{color:var(--teal);border-bottom-color:var(--teal)}
 .demo-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .demo-role{text-align:left;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.demo-role:hover{border-color:var(--teal-line)}
-.demo-role b{display:block;font-family:var(--display);font-size:15px;margin-bottom:3px}.demo-role span{font-size:12px;color:var(--dim)}
+.demo-role{display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--text);font:inherit}
+.demo-role .dr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.demo-role b{font-family:var(--display);font-size:15px}
+.demo-role em{font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);font-style:normal}
+.demo-role .dr-who{font:500 11px var(--mono);color:var(--faint)}.demo-role .dr-what{font-size:12px;color:var(--dim);line-height:1.45}
+.demo-role .dr-try{font-size:11.5px;color:var(--amber);margin-top:2px}.demo-role.rec{border-color:var(--teal-line);box-shadow:inset 0 0 0 1px var(--teal-line)}
+.demo-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.demo-facts span.alt{color:var(--faint);border-style:dashed}.demo-facts span{font:500 10.5px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 @media(max-width:900px){.auth{grid-template-columns:1fr}.auth-side{padding:30px 22px}.auth-points{display:none}.demo-roles{grid-template-columns:1fr}}
 
 /* brand */
@@ -220,6 +225,48 @@ html[data-theme=light] .top{background:rgba(243,246,250,.92)}
 .plan-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .plan-lock{border-style:dashed}
 @media(max-width:980px){.plan-grid{grid-template-columns:1fr}}
+
+/* 2.2.3 — phones and small tablets */
+input[type=tel],input[type=date],input[type=url],input[type=time]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);outline:none;font:inherit}
+input:disabled,select:disabled,textarea:disabled{opacity:.6;cursor:not-allowed}
+.content{min-width:0}.card{max-width:100%}.card.flush{overflow-x:auto}
+img,svg,canvas{max-width:100%}
+@media(max-width:900px){
+  .side{height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  body.menu-open{overflow:hidden}
+  body.menu-open .main::before{content:'';position:fixed;inset:0;background:rgba(3,6,9,.55);z-index:30}
+  .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
+@media(max-width:640px){
+  .top{gap:8px}.top .top-ver{display:none}.top h1{font-size:17px}
+  .content{padding:14px 12px 56px}
+  .card{padding:14px 14px}.card-head{padding:12px 14px;flex-wrap:wrap}
+  .banner{font-size:12px;padding:8px 10px;gap:8px}.banner .btn{padding:5px 9px}
+  .kpis{grid-template-columns:1fr 1fr!important;gap:10px}
+  .row{flex-wrap:wrap}
+  .btn{min-height:38px}.btn.sm{min-height:32px}
+  input,select,textarea{font-size:16px!important}
+  .tbl-wrap{max-width:100%}
+  .modal-bg{padding:0;align-items:stretch}
+  .modal,.modal.wide{max-width:none;min-height:100dvh;border-radius:0;padding:18px 16px 28px}
+  .modal .x{top:8px;right:8px;font-size:26px;padding:6px 10px}
+  .composer form{padding:6px}.composer textarea{font-size:16px}
+  .plan-card{padding:18px}
+}
+@media(max-width:640px){.auth-side{padding:22px 18px 18px;gap:12px}.auth-side h1{font-size:28px}.auth-side p{font-size:14px;margin-top:10px!important}.auth-main{padding:18px 14px 40px}.auth-card{padding:0}}
+
+@media(max-width:900px){
+  /* list tables become stacked cards */
+  table.tbl.stack thead{display:none}
+  table.tbl.stack,table.tbl.stack tbody,table.tbl.stack td{display:block;width:100%}table.tbl.stack tr{display:block}
+  table.tbl.stack tr{padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+  table.tbl.stack td{border:0;padding:3px 12px;white-space:normal;word-break:break-word;text-align:left!important}
+  table.tbl.stack td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+  table.tbl.stack td:empty{display:none}
+  table.tbl.stack td{overflow-wrap:anywhere}
+  table.tbl.stack tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:6px}
+  table.tbl.stack td.wide,table.tbl.stack td:nth-child(1){grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -231,7 +278,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbxvbToMNs31kvyS3C-BQeKWUNxv4UztxOOghKHPdDPg0ihnqKVXKO-zvJc1BKwGtA4/exec';
-var VERSION = '2.2.2';
+var VERSION = '2.2.3';
 var LOGO = 'data:image/webp;base64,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';
 var S = { token: null, session: null, route: 'ask', sources: null, connId: null, convId: null, turns: [] };
 var useGas = !/^https?:/.test(API_URL) && typeof google !== 'undefined' && google.script && google.script.run;
@@ -397,6 +444,25 @@ function toCsv(result) { return [result.columns].concat(result.rows.map(function
 /* Remembered browsers: one token per email, kept in this browser only. */
 function deviceTokens() { try { return JSON.parse(localStorage.getItem('cs_dev') || '{}') || {}; } catch (e) { return {}; } }
 function saveDeviceToken(email, tok) { try { var m = deviceTokens(); if (tok) m[String(email).toLowerCase()] = tok; else delete m[String(email).toLowerCase()]; localStorage.setItem('cs_dev', JSON.stringify(m)); } catch (e) { /* storage unavailable */ } }
+/* Phones: list tables become stacked cards. Each cell gets its column name as a label; result tables inside
+   .tbl-wrap keep their columns and scroll sideways instead. */
+var stackObs = null;
+function labelTables(root) {
+  $$('table.tbl', root || document).forEach(function (t) {
+    if (t.closest('.tbl-wrap') || t.classList.contains('no-stack')) return;
+    var heads = $$('thead th', t).map(function (th) { return th.textContent.trim(); });
+    t.classList.add('stack');
+    $$('tbody tr, tr', t).forEach(function (tr) { if (tr.parentNode.tagName === 'THEAD') return; $$('td', tr).forEach(function (td, i) { if (!td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i] || ''); if (td.textContent.length > 36 || td.colSpan > 1) td.classList.add('wide'); }); });
+  });
+}
+function stackTables() {
+  var v = $('#view'); if (!v || !window.MutationObserver) return;
+  if (stackObs) stackObs.disconnect();
+  var pending = false;
+  stackObs = new MutationObserver(function () { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; labelTables(v); var m = $('.modal'); if (m) labelTables(m); }); });
+  stackObs.observe(document.body, { childList: true, subtree: true });
+  labelTables(v);
+}
 function signOutLocal() { S.token = null; S.session = null; S.sources = null; S.convId = null; S.turns = []; store('cs_token', null); renderAuth(); }
 function startSession(sess) { S.token = sess.token; S.session = sess; store('cs_token', sess.token); if (sess.state && sess.state !== 'ok') return renderStep(sess); if (!location.hash || location.hash === '#') location.hash = '#ask'; renderShell(); }
 /* Sign-in steps after the password: second factor, required 2FA enrollment, forced password change. */
@@ -434,7 +500,30 @@ function renderStep(sess) {
     $('#f').onsubmit = function (e) { e.preventDefault(); var p = formData(this); if (p.next !== p.again) return toast('The new passwords do not match.', true); act($('button.primary', this), call('auth.changePassword', { current: p.current, next: p.next })).then(startSession); };
   } else startSession(sess);
 }
-var PERSONAS = [['exec', 'Executive', 'Enterprise access across every domain · Agent autonomy'], ['analyst', 'Sales Analyst', 'SQL studio, semantic layer and benchmarks'], ['regional', 'Regional Manager', 'Northeast only — every query is row-filtered'], ['restricted', 'Restricted User', 'Aggregates only · no customer-level or financial detail'], ['approver', 'Data Steward', 'Reviews and releases held queries'], ['auditor', 'Auditor', 'Audit chain, lineage and evidence']];
+/* Demo personas: key, name, job, what the access profile allows, what to try first, what it shows off. Kept in step with
+   DEMO_PERSONAS (Setup.gs) and seedProfiles (Policy.gs). */
+var PERSONAS = [
+  ['exec', 'Executive', 'Dana Whitfield · Administrator', 'Every domain, detail and aggregates. Agent autonomy. Full console including governance and billing.', 'Why did Northeast decline?', 'Start here'],
+  ['analyst', 'Sales Analyst', 'Sam Okafor · Data Analyst', 'All domains, SQL studio, semantic layer and PoC benchmarks. Personal identifiers are blocked.', 'Which product category grew fastest?', 'Builder'],
+  ['regional', 'Regional Manager', 'Riley Castillo · Business user', 'Northeast only — every query is row-filtered to the region automatically. Trusted-query autonomy.', 'Show revenue by region this quarter', 'Row-level security'],
+  ['restricted', 'Restricted User', 'Jordan Mensah · Business user', 'Aggregates only, minimum group size 5, no customer-level or financial-detail fields, no SQL.', 'Show customer-level financial details', 'Policy block'],
+  ['approver', 'Data Steward', 'Morgan Desai · Approver', 'Reviews and releases queries held for approval; can browse sources and the semantic layer.', 'Open Approvals', 'Approvals'],
+  ['auditor', 'Auditor', 'Avery Lindqvist · Auditor', 'Read-only: hash-chained audit trail, lineage, Trust & compliance and the evidence pack. Cannot ask questions.', 'Open Audit trail → verify chain', 'Audit']
+];
+function demoPanel(body) {
+  body.innerHTML = '<h2 style="font-size:24px;margin-bottom:6px">Explore the demo workspace</h2>' +
+    '<p class="muted" style="margin:0 0 12px">One click, no sign-up. You enter <b>Northwind Enterprises</b>, a fictitious company, as one of six people. Each has a different access profile, so the same question can return different data — or be blocked.</p>' +
+    '<div class="demo-facts"><span>Revenue</span><span>Federal programs</span><span>Payments &amp; fraud</span><span>Healthcare claims</span><span class="alt">Synthetic data</span><span class="alt">Read-only settings</span><span class="alt">Resets daily</span></div>' +
+    '<div class="demo-roles">' + PERSONAS.map(function (r, i) {
+      return '<button class="demo-role' + (i === 0 ? ' rec' : '') + '" data-r="' + r[0] + '"><em>' + r[5] + '</em><b>' + r[1] + '</b><span class="dr-who">' + r[2] + '</span><span class="dr-what">' + r[3] + '</span><span class="dr-try">Try: ' + esc(r[4]) + '</span></button>';
+    }).join('') + '</div>' +
+    '<p class="xs faint" style="margin-top:12px">Tip: open the same question as the Executive, then as the Regional Manager and the Restricted User to see the policy gate change the answer. Want your own data? <a href="#" data-go="trial">Start a free trial</a>.</p>';
+  $$('.demo-role', body).forEach(function (b) { b.onclick = function () { act(b, call('auth.demo', { persona: b.dataset.r })).then(startSession); }; });
+  call('public.info').then(function (i) {
+    if (i && i.demo === false) body.innerHTML = '<h2 style="font-size:22px;margin-bottom:8px">Demo workspace not set up</h2><p class="muted">This deployment has no demo workspace yet. The platform owner creates it by running <span class="mono">setupIntelliCoSQL()</span> once in the Apps Script editor. You can still <a href="#" data-go="trial">start a free trial</a>.</p>';
+    $$('[data-go]', body).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); renderAuth(a.dataset.go); }; });
+  }).catch(function () {});
+}
 function renderAuth(tab) {
   tab = tab || (/start=trial/.test(location.search) ? 'trial' : /start=demo/.test(location.search) ? 'demo' : 'signin');
   document.body.innerHTML = '<div class="auth"><div class="auth-side">' +
@@ -459,9 +548,7 @@ function renderAuth(tab) {
     body.innerHTML = '<h2 style="font-size:24px;margin-bottom:6px">Start your free trial</h2><p class="muted" style="margin:0 0 16px">14 days · 1,000 questions · every feature. No card required.</p><form id="f"><div class="field"><label class="f">Organization</label><input type="text" name="orgName" required></div><div class="grid2"><div class="field"><label class="f">Industry</label><select name="industry"><option>Commercial</option><option>Federal Government</option><option>State &amp; Local Government</option><option>Financial Services</option><option>Healthcare</option><option>Insurance</option><option>Energy &amp; Utilities</option></select></div><div class="field"><label class="f">Your name</label><input type="text" name="name" required></div></div><div class="field"><label class="f">Work email</label><input type="email" name="email" required></div><div class="field"><label class="f">Password</label><input type="password" name="password" minlength="12" required autocomplete="new-password"><p class="help">12+ characters with three of lowercase, uppercase, digits and symbols — or a passphrase of 16+ characters.</p></div><button class="btn primary" style="width:100%;justify-content:center;padding:11px">Create workspace →</button></form><p class="muted small" style="margin-top:12px">Your workspace starts with a synthetic revenue domain, four access profiles and a benchmark library, so you can ask questions straight away. Then upload CSV datasets or connect BigQuery, PostgreSQL, MySQL, SQL Server, Oracle, Snowflake or Databricks.</p>';
     $('#f').onsubmit = function (e) { e.preventDefault(); act($('button.primary', this), call('auth.signup', formData(this)), 'Workspace created').then(startSession); };
   } else {
-    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:6px">Explore the demo workspace</h2><p class="muted" style="margin:0 0 16px">Northwind Enterprises (fictitious) — four governed data domains: revenue, federal programs, payments &amp; fraud, and healthcare claims. Pick a persona to see what its access profile allows. Activity resets daily.</p><div class="demo-roles">' +
-      PERSONAS.map(function (r) { return '<button class="demo-role" data-r="' + r[0] + '"><b>' + r[1] + '</b><span>' + r[2] + '</span></button>'; }).join('') + '</div>';
-    $$('.demo-role').forEach(function (b) { b.onclick = function () { act(b, call('auth.demo', { persona: b.dataset.r })).then(startSession); }; });
+    demoPanel(body);
   }
   $$('[data-go]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); renderAuth(a.dataset.go); }; });
 }
@@ -481,10 +568,13 @@ function renderShell() {
       if (!items.length) return '';
       return '<div class="sec">' + sec[0] + '</div>' + items.map(function (i) { return '<a href="#' + i[0] + '" data-r="' + i[0] + '">' + i[1] + (i[3] ? '<span class="cnt" id="cnt-' + i[0] + '"></span>' : '') + '</a>'; }).join('');
     }).join('') + '</nav><div class="side-foot"><b>' + esc(s.user.name) + '</b><br>' + esc(s.user.roleLabel) + ' · ' + esc(s.user.email) + '<div class="prof">' + esc(s.profile.name) + '</div><div class="xs faint">Autonomy: ' + esc(({ assist: 'Assist', review: 'Review', trusted: 'Trusted Query', agent: 'Agent' })[s.profile.autonomy] || s.profile.autonomy) + '</div><button id="signout">Sign out</button></div></aside>' +
-    '<div class="main"><header class="top"><button class="btn ghost sm menu-btn" id="menu">☰</button><h1 id="title">Ask</h1><button class="btn sm ghost" id="themeToggle" aria-label="Toggle light or dark theme">Theme</button><span class="xs faint mono">v' + esc(VERSION) + '</span></header><div class="content" id="view"></div></div></div>';
+    '<div class="main"><header class="top"><button class="btn ghost sm menu-btn" id="menu">☰</button><h1 id="title">Ask</h1><button class="btn sm ghost" id="themeToggle" aria-label="Toggle light or dark theme">Theme</button><span class="xs faint mono top-ver">v' + esc(VERSION) + '</span></header><div class="content" id="view"></div></div></div>';
   $('#themeToggle').onclick = function () { var root = document.documentElement; root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; store('cs_theme', root.dataset.theme); };
   $('#signout').onclick = function () { call('auth.logout').catch(function () {}); signOutLocal(); };
-  $('#menu').onclick = function () { $('#side').classList.toggle('open'); };
+  $('#menu').onclick = function (e) { e.stopPropagation(); var o = $('#side').classList.toggle('open'); document.body.classList.toggle('menu-open', o); $('#menu').setAttribute('aria-expanded', String(o)); };
+  document.addEventListener('click', function (e) { var sd = $('#side'); if (sd && sd.classList.contains('open') && !sd.contains(e.target)) { sd.classList.remove('open'); document.body.classList.remove('menu-open'); } });
+  document.addEventListener('keydown', function (e) { var sd = $('#side'); if (e.key === 'Escape' && sd && sd.classList.contains('open')) { sd.classList.remove('open'); document.body.classList.remove('menu-open'); } });
+  stackTables();
   route();
 }
 window.addEventListener('hashchange', function () { if (S.session) route(); });
@@ -492,7 +582,7 @@ function route() {
   var h = (location.hash || '#ask').slice(1), parts = h.split('/');
   S.route = parts[0] || 'ask';
   $$('.nav a').forEach(function (a) { a.classList.toggle('active', a.dataset.r === S.route); });
-  if ($('#side')) $('#side').classList.remove('open');
+  if ($('#side')) { $('#side').classList.remove('open'); document.body.classList.remove('menu-open'); }
   var v = $('#view'); v.innerHTML = '<div class="loading"><span class="spin"></span> Loading…</div>';
   var views = { federation: vFederation, agents: vAgents, executive: vExecutive, ask: vAsk, overview: vOverview, approvals: vApprovals, reports: vReports, report: vReport, library: vLibrary, studio: vStudio, sources: vSources, catalog: vCatalog, semantic: vSemantic, bench: vBench, policies: vPolicies, audit: vAudit, users: vUsers, trust: vTrust, billing: vBilling, profile: vProfile, settings: vSettings, platform: vPlatform, turn: vTurn };
   (views[S.route] || vAsk)(v, parts[1]);
@@ -530,7 +620,7 @@ function vAsk(v, convId) {
     v.innerHTML = banner() + '<div class="ask"><aside class="convs"><button class="btn new" id="newConv">＋ New conversation</button><div class="eyebrow" style="margin:6px 0 8px">History</div><div class="list" id="convList">' +
       (convs.length ? convs.map(function (c) { return '<a class="c' + (c.id === S.convId ? ' active' : '') + '" href="#ask/' + esc(c.id) + '">' + esc(c.title) + '<small>' + esc(c.connName) + ' · ' + c.turns + ' turn' + (c.turns === 1 ? '' : 's') + ' · ' + when(c.updatedAt) + '</small></a>'; }).join('') : '<div class="faint small">Your conversations appear here.</div>') +
       '</div></aside><section class="thread" id="thread"><div class="srcbar"><span class="eyebrow">Data domain</span>' + srcSelect('srcSel', S.connId) + '<span class="xs faint" id="srcMeta"></span><span class="mode st info">' + esc(S.session.profile.name) + '</span></div><div id="turns"></div>' +
-      '<div class="composer"><form id="askForm"><span class="prompt">&gt;</span><textarea id="qIn" rows="1" placeholder="Ask a business question — e.g. Show revenue by region this quarter" maxlength="600"></textarea><button class="btn primary" id="askBtn">Ask →</button></form><div class="help">Questions run under your access profile. Follow-ups such as “only the top 5”, “compare with last year” or “show it by product category” build on the previous answer.</div></div></section></div>';
+      '<div class="composer"><form id="askForm"><span class="prompt">&gt;</span><textarea id="qIn" rows="1" placeholder="' + (window.innerWidth < 640 ? 'Ask a business question…' : 'Ask a business question — e.g. Show revenue by region this quarter') + '" maxlength="600"></textarea><button class="btn primary" id="askBtn">Ask →</button></form><div class="help">Questions run under your access profile. Follow-ups such as “only the top 5”, “compare with last year” or “show it by product category” build on the previous answer.</div></div></section></div>';
     wireBanner();
     $('#newConv').onclick = function () { S.convId = null; S.turns = []; location.hash = '#ask'; vAsk(v); };
     $('#srcSel').onchange = function () { S.connId = this.value; S.convId = null; S.turns = []; drawSrcMeta(); drawTurns(); };
