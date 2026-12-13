@@ -734,13 +734,25 @@ section[id]{scroll-margin-top:24px}
 .ts-evm{display:flex;gap:16px;align-items:center;margin-top:10px;font:400 12px var(--mono);color:var(--text-faint)}.ts-evm .ts-ok{margin-left:auto}
 .ts-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}.ts-list li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text)}.ts-list .ti{color:var(--teal)}
 @media(prefers-reduced-motion:reduce){.ts-flow{animation:none}}
+.pricing .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.pricing .p-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);padding:26px 24px 22px}
+.pricing .p-card.pop{border-color:var(--teal-line);box-shadow:0 0 0 1px var(--teal-line) inset,0 20px 60px rgba(79,209,197,.08)}
+.pricing .p-tag{position:absolute;top:-11px;left:22px;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--teal);color:#06110F;padding:4px 10px}
+.pricing h3{font:600 20px var(--display);margin:0 0 6px}.pricing .p-for{font-size:13px;color:var(--text-dim);min-height:38px;margin:0}
+.pricing .p-price{margin:18px 0 4px}.pricing .p-price b{font:600 36px var(--display);letter-spacing:-.02em}.pricing .p-price span{font-size:13px;color:var(--text-dim);margin-left:6px}
+.pricing ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;align-content:start;font-size:14px;color:var(--text-dim);flex:1}.pricing li::before{content:'✓';color:var(--teal);margin-right:10px}
+.pricing .p-card .btn{justify-content:center;text-align:center;white-space:nowrap}
+nav .navlinks a{white-space:nowrap}
+nav .navlinks{margin-right:24px}@media(max-width:1440px){nav .logo span{display:none}}@media(max-width:1320px){nav .navlinks{gap:20px}}@media(max-width:1100px){nav .logo span{display:none}nav .navlinks{gap:16px;font-size:12px}}
+.pricing .p-note{margin-top:22px;font-size:13px;color:var(--text-faint);max-width:860px;line-height:1.6}
+@media(max-width:1100px){.pricing .p-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.pricing .p-grid{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://cosql.intellisoft-tech.com/">
 <meta property="og:title" content="IntelliCoSQL™ — Governed Conversational Analytics">
 <meta property="og:url" content="https://cosql.intellisoft-tech.com/">
 </head>
 <body>
-<header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><img class="logo-mark" src="brand/logo.svg" alt="IntelliCoSQL logo" width="30" height="30"><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
+<header><nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><img class="logo-mark" src="brand/logo.svg" alt="IntelliCoSQL logo" width="30" height="30"><b>IntelliCoSQL</b><span>™ / Intellisoft</span></a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#security">Governance</a><a href="#architecture">Architecture</a><a href="#poc">Proof of concept</a><a href="#pricing">Pricing</a><a href="/app/">Sign in</a></div><a class="navcta" href="/app/?start=trial">Start free trial →</a></nav></header>
 
 
 <section class="hero-carousel" aria-label="IntelliCoSQL product tour"><div class="hc" data-hc tabindex="0" aria-roledescription="carousel" aria-label="IntelliCoSQL product tour, 5 slides">
@@ -1220,6 +1232,7 @@ section[id]{scroll-margin-top:24px}
   </div>
 </section>
 
+<section id="pricing" class="pricing"><div class="wrap"><div class="eyebrow"><span class="tag">§09</span> Pricing</div><h2 class="section-title">Simple plans. Governance in every one.</h2><p class="section-lead">Every plan includes the policy gate, the semantic layer, governed reports, two-factor sign-in and the hash-chained audit trail. Start free, then pick a plan in the console — pay by card, or by invoice for Enterprise.</p><div class="p-grid"><div class="p-card"><h3>Free trial</h3><p class="p-for">Try every feature on synthetic and your own data.</p><div class="p-price"><b>$0</b><span>for 14 days</span></div><ul><li>1,000 questions</li><li>Up to 10 people</li><li>3 data sources</li><li>Policy gate, semantic layer, reports, hash-chained audit, 2FA</li><li>Agent Studio</li><li>Multi-source Intelligence</li><li>REST API keys</li><li>Audit evidence pack</li></ul><a class="btn btn-secondary" href="/app/?start=trial">Start free trial</a></div><div class="p-card"><h3>Starter</h3><p class="p-for">A team putting governed self-service analytics in place.</p><div class="p-price"><b>$499</b><span>per month</span></div><ul><li>10,000 questions a month</li><li>Up to 25 people</li><li>3 data sources</li><li>Policy gate, semantic layer, reports, hash-chained audit, 2FA</li></ul><a class="btn btn-secondary" href="/app/?start=trial">Try it free</a></div><div class="p-card pop"><div class="p-tag">Most popular</div><h3>Professional</h3><p class="p-for">Departments running governed analytics at scale.</p><div class="p-price"><b>$1,999</b><span>per month</span></div><ul><li>100,000 questions a month</li><li>Up to 100 people</li><li>10 data sources</li><li>Policy gate, semantic layer, reports, hash-chained audit, 2FA</li><li>Agent Studio</li><li>Multi-source Intelligence</li><li>REST API keys</li><li>Audit evidence pack</li></ul><a class="btn btn-primary" href="/app/?start=trial">Try it free</a></div><div class="p-card"><h3>Enterprise</h3><p class="p-for">Organization-wide rollout with procurement and support needs.</p><div class="p-price"><b>Custom</b><span>annual agreement</span></div><ul><li>Unlimited questions</li><li>Unlimited people</li><li>Unlimited data sources</li><li>Policy gate, semantic layer, reports, hash-chained audit, 2FA</li><li>Agent Studio</li><li>Multi-source Intelligence</li><li>REST API keys</li><li>Audit evidence pack</li><li>Invoice billing and procurement support</li><li>Onboarding and priority support</li></ul><a class="btn btn-secondary" href="https://www.intellisoft-tech.com/contact-us" target="_blank" rel="noopener noreferrer">Talk to sales</a></div></div><p class="p-note">Prices in US dollars per organization, excluding taxes. Card payments are processed by Stripe; cancel any time and the plan runs to the end of the paid period. Need more questions, people or sources on Starter or Professional? Upgrade at any time, or talk to us about Enterprise.</p></div></section>
 <section class="final final-left" style="border-bottom:none;">
   <div class="wrap">
     <div class="reveal">
