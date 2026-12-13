@@ -734,6 +734,39 @@ section[id]{scroll-margin-top:24px}
 .ts-evm{display:flex;gap:16px;align-items:center;margin-top:10px;font:400 12px var(--mono);color:var(--text-faint)}.ts-evm .ts-ok{margin-left:auto}
 .ts-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}.ts-list li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text)}.ts-list .ti{color:var(--teal)}
 @media(prefers-reduced-motion:reduce){.ts-flow{animation:none}}
+/* ===== Phones: the tour switches to a portrait 900px canvas (text on top, the picture below) — 2.2.4 ===== */
+@media(max-width:760px){
+.hc{padding:0 14px}
+.hc.hc-m .hc-stage{aspect-ratio:auto;height:var(--hc-h,560px);border-radius:12px}
+.hc.hc-m .ts{width:900px;height:var(--ts-h,1400px)}
+.hc.hc-m .ts::before{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 10%,transparent 75%)}
+.hc.hc-m .ts-brand{left:48px;top:44px}.hc.hc-m .ts-brand b{font-size:34px}.hc.hc-m .ts-brand span{font-size:15px}
+.hc.hc-m .ts-left{left:48px!important;top:140px!important;width:804px!important}
+.hc.hc-m .ts-eb{font-size:21px;margin-bottom:24px}.hc.hc-m .ts-eb::before{width:40px}
+.hc.hc-m .ts-h{font-size:76px;line-height:1.02}
+.hc.hc-m .ts-lede{font-size:32px;line-height:1.5;max-width:none;margin-top:28px}
+.hc.hc-m .ts-cta,.hc.hc-m .ts-foot,.hc.hc-m .ts-art{display:none}
+.hc.hc-m .ts-stats{margin-top:36px;padding-top:28px}.hc.hc-m .ts-stats b{font-size:32px}.hc.hc-m .ts-stats span:not(.ti){font-size:21px}.hc.hc-m .ts-stats .ti{width:36px;height:36px}
+.hc.hc-m .ts-list{margin-top:30px;gap:16px}.hc.hc-m .ts-list li{font-size:28px}.hc.hc-m .ts-list .ti{width:30px;height:30px}
+.hc.hc-m .ts-steps{margin-top:32px;gap:18px 24px}.hc.hc-m .ts-steps li{font-size:20px;grid-template-columns:56px 1fr}.hc.hc-m .ts-steps b{font-size:25px}.hc.hc-m .ts-steps li::before{width:38px;height:38px;font-size:16px}
+.hc.hc-m .ts-vis{translate:var(--dx,-654px) var(--dy,0px)}
+.hc.hc-m .ts-3 .ts-four{left:48px;right:48px;grid-template-columns:1fr 1fr;gap:20px}
+.hc.hc-m .ts-3 .ts-comp{left:48px;right:48px;bottom:auto;flex-wrap:wrap;font-size:22px;text-align:center}
+.hc.hc-m .hc-nav,.hc.hc-m .hc-count{top:auto;bottom:12px;width:40px;height:40px}
+.hc.hc-m .hc-count{width:auto;height:auto;right:12px;padding:9px 12px}.hc.hc-m .hc-nav.next{right:76px}.hc.hc-m .hc-nav.prev{right:124px}
+.hc.hc-m .hc-nav svg{width:18px;height:18px}.hc.hc-m .hc-open{display:none}
+.hc-strip{justify-content:center}
+.hc .hc-strip .hc-thumb{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.hc .hc-strip .hc-thumb img,.hc .hc-strip .hc-thumb span{display:none}
+.hc .hc-strip .hc-thumb::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--line);transition:width .25s,background .25s}
+.hc .hc-strip .hc-thumb[aria-pressed=true]::before{width:26px;border-radius:5px;background:var(--teal)}
+.pipeline{padding:40px 0}
+.pipeline-row{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 18px}
+.pnode{padding-right:0}.pnode .dot{display:inline-block;margin:0 8px 0 0;vertical-align:1px}.pnode b{display:inline;font-size:13px}
+.pnode span{margin-top:6px;font-size:13.5px;color:var(--text-dim)}
+.pnode:last-child{grid-column:1/-1}
+}
+
 .pricing .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .pricing .p-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);padding:26px 24px 22px}
 .pricing .p-card.pop{border-color:var(--teal-line);box-shadow:0 0 0 1px var(--teal-line) inset,0 20px 60px rgba(79,209,197,.08)}
@@ -1408,7 +1441,18 @@ nav .navlinks{margin-right:24px}@media(max-width:1440px){nav .logo span{display:
   thumbs.forEach(function(t){t.addEventListener('click',function(){go(Number(t.getAttribute('data-hc-go')),true);});});
   v.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(n+(e.key==='ArrowRight'?1:-1),true);}});
   var st=v.querySelector('.hc-stage');
-  function fit(){v.style.setProperty('--k',(st.clientWidth/1600).toFixed(5));}fit();
+  /* Phones get a portrait 900px canvas: the slide's text column on top, its picture moved underneath. */
+  function layoutMobile(){var W=900,maxH=0;
+    slides.forEach(function(sl){var ts=sl.querySelector('.ts');if(!ts)return;var L=ts.querySelector('.ts-left'),top=1e9,bot=0,comp=ts.querySelector('.ts-comp'),four=ts.querySelector('.ts-four');
+      [].forEach.call(ts.children,function(c){var cl=c.getAttribute('class')||'';if(/ts-(brand|left|foot|art)\b/.test(cl))return;c.classList.add('ts-vis');});
+      if(four){ts.style.setProperty('--dx','0px');if(comp)comp.style.top=(four.offsetTop+four.offsetHeight+28)+'px';}
+      [].forEach.call(ts.querySelectorAll('.ts-vis'),function(c){if(c.tagName.toLowerCase()==='svg')return;top=Math.min(top,c.offsetTop);bot=Math.max(bot,c.offsetTop+c.offsetHeight);});
+      var dy=L.offsetTop+L.offsetHeight+56-top;ts.style.setProperty('--dy',dy+'px');var h=bot+dy+84;ts.style.setProperty('--ts-h',h+'px');maxH=Math.max(maxH,h);});
+    v.style.setProperty('--hc-h',Math.ceil(maxH*st.clientWidth/W)+'px');slides.forEach(function(sl){var ts=sl.querySelector('.ts');if(ts)ts.style.setProperty('--ts-h',maxH+'px');});}
+  function fit(){var m=matchMedia('(max-width:760px)').matches;v.classList.toggle('hc-m',m);
+    if(m){v.style.setProperty('--k',(st.clientWidth/900).toFixed(5));layoutMobile();}
+    else{v.style.setProperty('--k',(st.clientWidth/1600).toFixed(5));slides.forEach(function(sl){var c=sl.querySelector('.ts-comp');if(c)c.style.top='';});}}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   if(window.ResizeObserver)new ResizeObserver(fit).observe(st);else window.addEventListener('resize',fit);
   st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(n+(dx<0?1:-1),true);x0=null;});
